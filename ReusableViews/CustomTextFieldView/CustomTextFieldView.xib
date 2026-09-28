@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="HVD Fonts - BrandonText-Regular.otf">
+            <string>BrandonText-Regular</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CustomTextFieldView" customModule="PUUR" customModuleProvider="target">
+            <connections>
+                <outlet property="commonTextField" destination="cSm-Jn-ooM" id="zFa-1n-veJ"/>
+                <outlet property="customView" destination="FgD-q0-zJG" id="uXo-yX-OqT"/>
+                <outlet property="errorLabel" destination="vDh-rR-27t" id="csF-nS-BAZ"/>
+                <outlet property="mainContentView" destination="iN0-l3-epB" id="jQL-Rj-PJX"/>
+                <outlet property="textFieldTop" destination="nJe-ph-idS" id="nUa-BM-8o9"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="192"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FgD-q0-zJG">
+                    <rect key="frame" x="2" y="48" width="412" height="54"/>
+                    <subviews>
+                        <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="10" translatesAutoresizingMaskIntoConstraints="NO" id="cSm-Jn-ooM" customClass="SkyFloatingLabelTextField" customModule="SkyFloatingLabelTextField">
+                            <rect key="frame" x="20" y="4.5" width="372" height="45"/>
+                            <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <fontDescription key="fontDescription" name="BrandonText-Regular" family="Brandon Text" pointSize="16"/>
+                            <textInputTraits key="textInputTraits"/>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="color" keyPath="textColor">
+                                    <color key="value" name="textFieldTextColor"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="color" keyPath="lineErrorColor">
+                                    <color key="value" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="color" keyPath="lineColor">
+                                    <color key="value" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="color" keyPath="selectedLineColor">
+                                    <color key="value" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="color" keyPath="disabledColor">
+                                    <color key="value" name="branddark-blue"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="number" keyPath="maxLength">
+                                    <integer key="value" value="50"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                        </textField>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="54" id="WOR-aL-8i2"/>
+                        <constraint firstAttribute="trailing" secondItem="cSm-Jn-ooM" secondAttribute="trailing" constant="20" id="iyy-yn-00I"/>
+                        <constraint firstItem="cSm-Jn-ooM" firstAttribute="leading" secondItem="FgD-q0-zJG" secondAttribute="leading" constant="20" id="ll6-ye-jRZ"/>
+                        <constraint firstItem="cSm-Jn-ooM" firstAttribute="centerY" secondItem="FgD-q0-zJG" secondAttribute="centerY" id="nJe-ph-idS"/>
+                    </constraints>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                            <color key="value" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </view>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ew" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsLetterSpacingToFitWidth="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vDh-rR-27t">
+                    <rect key="frame" x="6" y="107" width="404" height="14.5"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                    <color key="textColor" red="1" green="0.41176470588235292" blue="0.47058823529411764" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="FgD-q0-zJG" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="2" id="15d-sR-hns"/>
+                <constraint firstItem="FgD-q0-zJG" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="1yq-da-si0"/>
+                <constraint firstItem="vDh-rR-27t" firstAttribute="leading" secondItem="FgD-q0-zJG" secondAttribute="leading" constant="4" id="HB6-bU-irl"/>
+                <constraint firstItem="vDh-rR-27t" firstAttribute="trailing" secondItem="FgD-q0-zJG" secondAttribute="trailing" constant="-4" id="RTm-Qz-yfv"/>
+                <constraint firstItem="vDh-rR-27t" firstAttribute="top" secondItem="FgD-q0-zJG" secondAttribute="bottom" constant="5" id="fXF-Th-Rdh"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="FgD-q0-zJG" secondAttribute="bottom" priority="999" id="m4u-lU-kYv"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="FgD-q0-zJG" secondAttribute="trailing" id="zBO-KQ-QT2"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="-19" y="-131"/>
+        </view>
+    </objects>
+    <designables>
+        <designable name="cSm-Jn-ooM">
+            <size key="intrinsicContentSize" width="372" height="44.753671874999995"/>
+        </designable>
+    </designables>
+    <resources>
+        <namedColor name="branddark-blue">
+            <color red="0.019999999552965164" green="0.059000000357627869" blue="0.14499999582767487" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="textFieldTextColor">
+            <color red="0.019607843137254902" green="0.082352941176470587" blue="0.21568627450980393" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
