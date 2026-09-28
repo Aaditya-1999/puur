@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>158493519836-ik488biloknvtc56d19gnerq8bn76f6h.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.158493519836-ik488biloknvtc56d19gnerq8bn76f6h</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>158493519836-0rc2cuqaq5t3fak4h4qin1ekgjnpqd25.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCSjydEbRALgUis0XgWpaDdNZOMgonJZRs</string>
+	<key>GCM_SENDER_ID</key>
+	<string>158493519836</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.puur.com</string>
+	<key>PROJECT_ID</key>
+	<string>puur-1605769515647</string>
+	<key>STORAGE_BUCKET</key>
+	<string>puur-1605769515647.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:158493519836:ios:1a75754011e06dd911e919</string>
+	<key>DATABASE_URL</key>
+	<string>https://puur-1605769515647-default-rtdb.firebaseio.com</string>
+</dict>
+</plist>
