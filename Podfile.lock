@@ -1,0 +1,384 @@
+PODS:
+  - ActiveLabel (1.1.0)
+  - AgoraInfra_iOS (1.3.0)
+  - AgoraRtcEngine_iOS (4.6.0):
+    - AgoraRtcEngine_iOS/AIAEC (= 4.6.0)
+    - AgoraRtcEngine_iOS/AIAECLL (= 4.6.0)
+    - AgoraRtcEngine_iOS/AINS (= 4.6.0)
+    - AgoraRtcEngine_iOS/AINSLL (= 4.6.0)
+    - AgoraRtcEngine_iOS/AudioBeauty (= 4.6.0)
+    - AgoraRtcEngine_iOS/ClearVision (= 4.6.0)
+    - AgoraRtcEngine_iOS/ContentInspect (= 4.6.0)
+    - AgoraRtcEngine_iOS/FaceCapture (= 4.6.0)
+    - AgoraRtcEngine_iOS/FaceDetection (= 4.6.0)
+    - AgoraRtcEngine_iOS/LipSync (= 4.6.0)
+    - AgoraRtcEngine_iOS/ReplayKit (= 4.6.0)
+    - AgoraRtcEngine_iOS/RtcBasic (= 4.6.0)
+    - AgoraRtcEngine_iOS/SpatialAudio (= 4.6.0)
+    - AgoraRtcEngine_iOS/VideoAv1CodecDec (= 4.6.0)
+    - AgoraRtcEngine_iOS/VideoAv1CodecEnc (= 4.6.0)
+    - AgoraRtcEngine_iOS/VideoCodecDec (= 4.6.0)
+    - AgoraRtcEngine_iOS/VideoCodecEnc (= 4.6.0)
+    - AgoraRtcEngine_iOS/VirtualBackground (= 4.6.0)
+    - AgoraRtcEngine_iOS/VQA (= 4.6.0)
+  - AgoraRtcEngine_iOS/AIAEC (4.6.0)
+  - AgoraRtcEngine_iOS/AIAECLL (4.6.0)
+  - AgoraRtcEngine_iOS/AINS (4.6.0)
+  - AgoraRtcEngine_iOS/AINSLL (4.6.0)
+  - AgoraRtcEngine_iOS/AudioBeauty (4.6.0)
+  - AgoraRtcEngine_iOS/ClearVision (4.6.0)
+  - AgoraRtcEngine_iOS/ContentInspect (4.6.0)
+  - AgoraRtcEngine_iOS/FaceCapture (4.6.0)
+  - AgoraRtcEngine_iOS/FaceDetection (4.6.0)
+  - AgoraRtcEngine_iOS/LipSync (4.6.0)
+  - AgoraRtcEngine_iOS/ReplayKit (4.6.0)
+  - AgoraRtcEngine_iOS/RtcBasic (4.6.0):
+    - AgoraInfra_iOS (= 1.3.0)
+  - AgoraRtcEngine_iOS/SpatialAudio (4.6.0)
+  - AgoraRtcEngine_iOS/VideoAv1CodecDec (4.6.0)
+  - AgoraRtcEngine_iOS/VideoAv1CodecEnc (4.6.0)
+  - AgoraRtcEngine_iOS/VideoCodecDec (4.6.0)
+  - AgoraRtcEngine_iOS/VideoCodecEnc (4.6.0)
+  - AgoraRtcEngine_iOS/VirtualBackground (4.6.0)
+  - AgoraRtcEngine_iOS/VQA (4.6.0)
+  - AppAuth (1.4.0):
+    - AppAuth/Core (= 1.4.0)
+    - AppAuth/ExternalUserAgent (= 1.4.0)
+  - AppAuth/Core (1.4.0)
+  - AppAuth/ExternalUserAgent (1.4.0)
+  - AWSCore (2.19.1)
+  - AWSS3 (2.19.1):
+    - AWSCore (= 2.19.1)
+  - Branch (1.45.2)
+  - BSImagePicker (3.3.1)
+  - CryptoSwift (1.7.1)
+  - FBSDKCoreKit (8.2.0):
+    - FBSDKCoreKit/Basics (= 8.2.0)
+    - FBSDKCoreKit/Core (= 8.2.0)
+  - FBSDKCoreKit/Basics (8.2.0)
+  - FBSDKCoreKit/Core (8.2.0):
+    - FBSDKCoreKit/Basics
+  - FBSDKLoginKit (8.2.0):
+    - FBSDKLoginKit/Login (= 8.2.0)
+  - FBSDKLoginKit/Login (8.2.0):
+    - FBSDKCoreKit (~> 8.2.0)
+  - FBSDKShareKit (8.2.0):
+    - FBSDKShareKit/Share (= 8.2.0)
+  - FBSDKShareKit/Share (8.2.0):
+    - FBSDKCoreKit (~> 8.2.0)
+  - Firebase/Analytics (8.8.0):
+    - Firebase/Core
+  - Firebase/Auth (8.8.0):
+    - Firebase/CoreOnly
+    - FirebaseAuth (~> 8.8.0)
+  - Firebase/Core (8.8.0):
+    - Firebase/CoreOnly
+    - FirebaseAnalytics (~> 8.8.0)
+  - Firebase/CoreOnly (8.8.0):
+    - FirebaseCore (= 8.8.0)
+  - Firebase/Crashlytics (8.8.0):
+    - Firebase/CoreOnly
+    - FirebaseCrashlytics (~> 8.8.0)
+  - Firebase/Database (8.8.0):
+    - Firebase/CoreOnly
+    - FirebaseDatabase (~> 8.8.0)
+  - Firebase/Messaging (8.8.0):
+    - Firebase/CoreOnly
+    - FirebaseMessaging (~> 8.8.0)
+  - FirebaseAnalytics (8.8.0):
+    - FirebaseAnalytics/AdIdSupport (= 8.8.0)
+    - FirebaseCore (~> 8.0)
+    - FirebaseInstallations (~> 8.0)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.4)
+    - GoogleUtilities/MethodSwizzler (~> 7.4)
+    - GoogleUtilities/Network (~> 7.4)
+    - "GoogleUtilities/NSData+zlib (~> 7.4)"
+    - nanopb (~> 2.30908.0)
+  - FirebaseAnalytics/AdIdSupport (8.8.0):
+    - FirebaseCore (~> 8.0)
+    - FirebaseInstallations (~> 8.0)
+    - GoogleAppMeasurement (= 8.8.0)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.4)
+    - GoogleUtilities/MethodSwizzler (~> 7.4)
+    - GoogleUtilities/Network (~> 7.4)
+    - "GoogleUtilities/NSData+zlib (~> 7.4)"
+    - nanopb (~> 2.30908.0)
+  - FirebaseAuth (8.8.0):
+    - FirebaseCore (~> 8.0)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.4)
+    - GoogleUtilities/Environment (~> 7.4)
+    - GTMSessionFetcher/Core (~> 1.5)
+  - FirebaseCore (8.8.0):
+    - FirebaseCoreDiagnostics (~> 8.0)
+    - GoogleUtilities/Environment (~> 7.4)
+    - GoogleUtilities/Logger (~> 7.4)
+  - FirebaseCoreDiagnostics (8.8.0):
+    - GoogleDataTransport (~> 9.0)
+    - GoogleUtilities/Environment (~> 7.4)
+    - GoogleUtilities/Logger (~> 7.4)
+    - nanopb (~> 2.30908.0)
+  - FirebaseCrashlytics (8.8.0):
+    - FirebaseCore (~> 8.0)
+    - FirebaseInstallations (~> 8.0)
+    - GoogleDataTransport (~> 9.0)
+    - GoogleUtilities/Environment (~> 7.4)
+    - nanopb (~> 2.30908.0)
+    - PromisesObjC (< 3.0, >= 1.2)
+  - FirebaseDatabase (8.8.0):
+    - FirebaseCore (~> 8.0)
+    - leveldb-library (~> 1.22)
+  - FirebaseInstallations (8.8.0):
+    - FirebaseCore (~> 8.0)
+    - GoogleUtilities/Environment (~> 7.4)
+    - GoogleUtilities/UserDefaults (~> 7.4)
+    - PromisesObjC (< 3.0, >= 1.2)
+  - FirebaseMessaging (8.8.0):
+    - FirebaseCore (~> 8.0)
+    - FirebaseInstallations (~> 8.0)
+    - GoogleDataTransport (~> 9.0)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.4)
+    - GoogleUtilities/Environment (~> 7.4)
+    - GoogleUtilities/Reachability (~> 7.4)
+    - GoogleUtilities/UserDefaults (~> 7.4)
+    - nanopb (~> 2.30908.0)
+  - FloatRatingView (4.0)
+  - FSCalendar (2.8.2)
+  - Giphy (2.2.13):
+    - libwebp
+  - GoogleAppMeasurement (8.8.0):
+    - GoogleAppMeasurement/AdIdSupport (= 8.8.0)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.4)
+    - GoogleUtilities/MethodSwizzler (~> 7.4)
+    - GoogleUtilities/Network (~> 7.4)
+    - "GoogleUtilities/NSData+zlib (~> 7.4)"
+    - nanopb (~> 2.30908.0)
+  - GoogleAppMeasurement/AdIdSupport (8.8.0):
+    - GoogleAppMeasurement/WithoutAdIdSupport (= 8.8.0)
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.4)
+    - GoogleUtilities/MethodSwizzler (~> 7.4)
+    - GoogleUtilities/Network (~> 7.4)
+    - "GoogleUtilities/NSData+zlib (~> 7.4)"
+    - nanopb (~> 2.30908.0)
+  - GoogleAppMeasurement/WithoutAdIdSupport (8.8.0):
+    - GoogleUtilities/AppDelegateSwizzler (~> 7.4)
+    - GoogleUtilities/MethodSwizzler (~> 7.4)
+    - GoogleUtilities/Network (~> 7.4)
+    - "GoogleUtilities/NSData+zlib (~> 7.4)"
+    - nanopb (~> 2.30908.0)
+  - GoogleDataTransport (9.1.0):
+    - GoogleUtilities/Environment (~> 7.2)
+    - nanopb (~> 2.30908.0)
+    - PromisesObjC (< 3.0, >= 1.2)
+  - GoogleSignIn (5.0.2):
+    - AppAuth (~> 1.2)
+    - GTMAppAuth (~> 1.0)
+    - GTMSessionFetcher/Core (~> 1.1)
+  - GoogleUtilities/AppDelegateSwizzler (7.5.2):
+    - GoogleUtilities/Environment
+    - GoogleUtilities/Logger
+    - GoogleUtilities/Network
+  - GoogleUtilities/Environment (7.5.2):
+    - PromisesObjC (< 3.0, >= 1.2)
+  - GoogleUtilities/Logger (7.5.2):
+    - GoogleUtilities/Environment
+  - GoogleUtilities/MethodSwizzler (7.5.2):
+    - GoogleUtilities/Logger
+  - GoogleUtilities/Network (7.5.2):
+    - GoogleUtilities/Logger
+    - "GoogleUtilities/NSData+zlib"
+    - GoogleUtilities/Reachability
+  - "GoogleUtilities/NSData+zlib (7.5.2)"
+  - GoogleUtilities/Reachability (7.5.2):
+    - GoogleUtilities/Logger
+  - GoogleUtilities/UserDefaults (7.5.2):
+    - GoogleUtilities/Logger
+  - GTMAppAuth (1.1.0):
+    - AppAuth/Core (~> 1.4)
+    - GTMSessionFetcher (~> 1.4)
+  - GTMSessionFetcher (1.5.0):
+    - GTMSessionFetcher/Full (= 1.5.0)
+  - GTMSessionFetcher/Core (1.5.0)
+  - GTMSessionFetcher/Full (1.5.0):
+    - GTMSessionFetcher/Core (= 1.5.0)
+  - IQKeyboardManagerSwift (6.5.6)
+  - KDCircularProgress (1.5.4)
+  - Kingfisher (5.15.7):
+    - Kingfisher/Core (= 5.15.7)
+  - Kingfisher/Core (5.15.7)
+  - leveldb-library (1.22.1)
+  - libwebp (1.3.2):
+    - libwebp/demux (= 1.3.2)
+    - libwebp/mux (= 1.3.2)
+    - libwebp/sharpyuv (= 1.3.2)
+    - libwebp/webp (= 1.3.2)
+  - libwebp/demux (1.3.2):
+    - libwebp/webp
+  - libwebp/mux (1.3.2):
+    - libwebp/demux
+  - libwebp/sharpyuv (1.3.2)
+  - libwebp/webp (1.3.2):
+    - libwebp/sharpyuv
+  - Loaf (0.7.0)
+  - Mentions (1.1.2)
+  - nanopb (2.30908.0):
+    - nanopb/decode (= 2.30908.0)
+    - nanopb/encode (= 2.30908.0)
+  - nanopb/decode (2.30908.0)
+  - nanopb/encode (2.30908.0)
+  - NVActivityIndicatorView (4.8.0):
+    - NVActivityIndicatorView/Presenter (= 4.8.0)
+  - NVActivityIndicatorView/Presenter (4.8.0)
+  - PromisesObjC (2.0.0)
+  - Realm (10.33.0):
+    - Realm/Headers (= 10.33.0)
+  - Realm/Headers (10.33.0)
+  - RealmSwift (10.33.0):
+    - Realm (= 10.33.0)
+  - SKCountryPicker (2.0.0)
+  - SKPhotoBrowser (7.1.0)
+  - SkyFloatingLabelTextField (3.8.0)
+  - Socket.IO-Client-Swift (16.0.1):
+    - Starscream (~> 4.0)
+  - Starscream (4.0.4)
+  - SwiftKeychainWrapper (4.0.1)
+  - SwiftyJSON (5.0.0)
+
+DEPENDENCIES:
+  - ActiveLabel
+  - AgoraRtcEngine_iOS (= 4.6.0)
+  - AWSCore
+  - AWSS3
+  - Branch
+  - BSImagePicker (~> 3.1)
+  - CryptoSwift
+  - FBSDKLoginKit
+  - FBSDKShareKit
+  - Firebase/Analytics
+  - Firebase/Auth
+  - Firebase/Crashlytics
+  - Firebase/Database
+  - Firebase/Messaging
+  - FloatRatingView (~> 4)
+  - FSCalendar
+  - Giphy
+  - GoogleSignIn
+  - IQKeyboardManagerSwift
+  - KDCircularProgress
+  - Kingfisher
+  - Loaf
+  - Mentions
+  - NVActivityIndicatorView (~> 4.8.0)
+  - RealmSwift
+  - SKCountryPicker
+  - SKPhotoBrowser
+  - SkyFloatingLabelTextField (~> 3.0)
+  - Socket.IO-Client-Swift
+  - SwiftKeychainWrapper
+  - SwiftyJSON
+
+SPEC REPOS:
+  trunk:
+    - ActiveLabel
+    - AgoraInfra_iOS
+    - AgoraRtcEngine_iOS
+    - AppAuth
+    - AWSCore
+    - AWSS3
+    - Branch
+    - BSImagePicker
+    - CryptoSwift
+    - FBSDKCoreKit
+    - FBSDKLoginKit
+    - FBSDKShareKit
+    - Firebase
+    - FirebaseAnalytics
+    - FirebaseAuth
+    - FirebaseCore
+    - FirebaseCoreDiagnostics
+    - FirebaseCrashlytics
+    - FirebaseDatabase
+    - FirebaseInstallations
+    - FirebaseMessaging
+    - FloatRatingView
+    - FSCalendar
+    - Giphy
+    - GoogleAppMeasurement
+    - GoogleDataTransport
+    - GoogleSignIn
+    - GoogleUtilities
+    - GTMAppAuth
+    - GTMSessionFetcher
+    - IQKeyboardManagerSwift
+    - KDCircularProgress
+    - Kingfisher
+    - leveldb-library
+    - libwebp
+    - Loaf
+    - Mentions
+    - nanopb
+    - NVActivityIndicatorView
+    - PromisesObjC
+    - Realm
+    - RealmSwift
+    - SKCountryPicker
+    - SKPhotoBrowser
+    - SkyFloatingLabelTextField
+    - Socket.IO-Client-Swift
+    - Starscream
+    - SwiftKeychainWrapper
+    - SwiftyJSON
+
+SPEC CHECKSUMS:
+  ActiveLabel: 5e3f4de79a1952d4604b845a0610d4776e4b82b3
+  AgoraInfra_iOS: bfbe01cc1cbc8cdd6fa2cba50393e621fd859c6b
+  AgoraRtcEngine_iOS: 2eb581b70bb6b40dc552f046ebaa3b177a7a33ef
+  AppAuth: 31bcec809a638d7bd2f86ea8a52bd45f6e81e7c7
+  AWSCore: 55c154ae27efc5c98bdc30a0eeea5a35d10a2ab5
+  AWSS3: 2272253b098d07803af8dd20ce6ce7302bcffb47
+  Branch: c1a7fa1811ef9203c01bc6c2588a229eb3ee1a84
+  BSImagePicker: 0fe04b574d4d6b81093785d2af6c26227efc8428
+  CryptoSwift: d3d18dc357932f7e6d580689e065cf1f176007c1
+  FBSDKCoreKit: 4afd6ff53d8133a433dbcda44451c9498f8c6ce4
+  FBSDKLoginKit: 7181765f2524d7ebf82d9629066c8e6caafc99d0
+  FBSDKShareKit: 0c0d51b3af47075a85ed9bea0e28b2fc70e3594b
+  Firebase: 629510f1a9ddb235f3a7c5c8ceb23ba887f0f814
+  FirebaseAnalytics: 5506ea8b867d8423485a84b4cd612d279f7b0b8a
+  FirebaseAuth: bcf0adeff88bda5dcb3beeabe5760f1226ab7b2f
+  FirebaseCore: 98b29e3828f0a53651c363937a7f7d92a19f1ba2
+  FirebaseCoreDiagnostics: fe77f42da6329d6d83d21fd9d621a6b704413bfc
+  FirebaseCrashlytics: 3660c045c8e45cc4276110562a0ef44cf43c8157
+  FirebaseDatabase: bc4610ff3a816dcc680c1dbccf7f9f4bd94ac07d
+  FirebaseInstallations: 2563cb18a723ef9c6ef18318a49519b75dce613c
+  FirebaseMessaging: 419b5c9d84f294a753c6501d8cfb9ced1ce37304
+  FloatRatingView: bb6bdddfbeec51b1d387b4bd50abc27b4dfccd48
+  FSCalendar: e6a2eb9c571bf0719ed797ef807e08426753c241
+  Giphy: a11dd02b51ac2ec37b881de1717ebf2cc8e9df62
+  GoogleAppMeasurement: 5ba1164e3c844ba84272555e916d0a6d3d977e91
+  GoogleDataTransport: 85fd18ff3019bb85d3f2c551d04c481dedf71fc9
+  GoogleSignIn: 7137d297ddc022a7e0aa4619c86d72c909fa7213
+  GoogleUtilities: 8de2a97a17e15b6b98e38e8770e2d129a57c0040
+  GTMAppAuth: 197a8dabfea5d665224aa00d17f164fc2248dab9
+  GTMSessionFetcher: b3503b20a988c4e20cc189aa798fd18220133f52
+  IQKeyboardManagerSwift: c7df9d2deb356c04522f5c4b7b6e4ce4d8ed94fe
+  KDCircularProgress: 98200c6b8e85d22bc04eb644721d3b1e12b0686b
+  Kingfisher: 6e1a13523fcb1c86924ce53affe4ac957e544d59
+  leveldb-library: 50c7b45cbd7bf543c81a468fe557a16ae3db8729
+  libwebp: 1786c9f4ff8a279e4dac1e8f385004d5fc253009
+  Loaf: d69937cd00649f3fa260beb8b7aef0a1feb861ef
+  Mentions: a14b5d8307d8d6d4474730de3e64e5813685cfc7
+  nanopb: a0ba3315591a9ae0a16a309ee504766e90db0c96
+  NVActivityIndicatorView: d24b7ebcf80af5dcd994adb650e2b6c93379270f
+  PromisesObjC: 68159ce6952d93e17b2dfe273b8c40907db5ba58
+  Realm: d4f810e161fa2c2c589b9860b6eb09238deacd73
+  RealmSwift: cef9946f09f2333a8f2ac8bac4f8de52fb9f5ac3
+  SKCountryPicker: 9d4921503cad7224a14a150802bb71228adbd90f
+  SKPhotoBrowser: cd95b95a6f352fc2a50992721299f75ead77f9ab
+  SkyFloatingLabelTextField: 5a338412114808e961fe2d14ea2c5452c8b6e4aa
+  Socket.IO-Client-Swift: c116d6dc9fd6be9c259bacfe143f8725bce7d79e
+  Starscream: 5178aed56b316f13fa3bc55694e583d35dd414d9
+  SwiftKeychainWrapper: 807ba1d63c33a7d0613288512399cd1eda1e470c
+  SwiftyJSON: 36413e04c44ee145039d332b4f4e2d3e8d6c4db7
+
+PODFILE CHECKSUM: 925614982af6b11865fa7d246fd40504d2c4ca39
+
+COCOAPODS: 1.16.2
