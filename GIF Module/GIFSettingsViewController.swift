@@ -1,0 +1,108 @@
+//
+//  ButtonsViewController.swift
+//  Example
+//
+//  Created by Appinventivn on 5/19/2023.
+//  Copyright © Appinventiv. All rights reserved.
+//
+
+import UIKit
+import GiphyUISDK
+
+protocol SettingsDelegate: AnyObject {
+    func themeDidChange(_ theme: GPHThemeType)
+}
+
+class GIFSettingsViewController: UIViewController {
+    static let sectionPadding: CGFloat = 20
+    static let sectionLabelColor: UIColor = UIColor(white: 0.5, alpha: 1.0)
+    static let sectionMaxWidth: CGFloat = 500.0
+    static let controlCornerRadius: CGFloat = 5.0
+    static let controlBorderWidth: CGFloat = 1.0
+    static let controlFont: UIFont = .systemFont(ofSize: 13, weight: .regular)
+     
+    var theme: GPHThemeType = GPHThemeType.light
+    var confirmationScreen: ConfirmationScreenSetting = ConfirmationScreenSetting.defaultSetting
+    var mediaTypeConfig: [GPHContentType] = GPHContentType.defaultSetting
+    var contentTypeSetting: ContentTypeSetting = .multiple
+    var gridRenditionSetting: GPHRenditionType = .fixedWidth
+    var dynamicResultsInTextSearch: DynamicTextSetting = .on
+    var clipsPlaybackSetting: ClipsPlaybackSetting = .inline
+
+    var settings: [GIFSetting] { return [theme, confirmationScreen, contentTypeSetting,  dynamicResultsInTextSearch, clipsPlaybackSetting] }
+    
+    weak var delegate: SettingsDelegate?
+    
+    let closeButton: UIButton = {
+        let button = UIButton()
+        button.setBackgroundImage(UIImage(named: "CloseButton"), for: .normal)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+    
+    let collectionView: UICollectionView = {
+        let layout = UICollectionViewFlowLayout()
+        layout.minimumLineSpacing = 0
+        layout.minimumInteritemSpacing = 0
+        layout.headerReferenceSize = CGSize(width: CGFloat.infinity, height: 50.0)
+        let view = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        view.backgroundColor = theme == .dark ? .black : .white
+        
+        view.addSubview(closeButton)
+        closeButton.rightAnchor.constraint(equalTo: view.safeRightAnchor, constant: -10).isActive = true
+        closeButton.topAnchor.constraint(equalTo: view.safeTopAnchor, constant: 10).isActive = true
+        closeButton.heightAnchor.constraint(equalToConstant: 30).isActive = true
+        closeButton.widthAnchor.constraint(equalToConstant: 30).isActive = true
+        closeButton.addTarget(self, action: #selector(closeButtonTapped), for: .touchUpInside)
+        
+        view.addSubview(collectionView)
+        collectionView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
+        collectionView.topAnchor.constraint(equalTo: view.safeTopAnchor, constant: 60).isActive = true
+        collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
+        
+        let fullWidth = collectionView.widthAnchor.constraint(equalTo: view.safeWidthAnchor, constant: -GIFSettingsViewController.sectionPadding * 2)
+        fullWidth.priority = .defaultHigh
+        fullWidth.isActive = true
+        
+        let maxWidth = collectionView.widthAnchor.constraint(lessThanOrEqualToConstant: 600.0)
+        maxWidth.priority = .required
+        maxWidth.isActive = true
+        
+        collectionView.register(GIFHeaderCell.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: GIFHeaderCell.id)
+        collectionView.register(SettingCell.self, forCellWithReuseIdentifier: SettingCell.id)
+        collectionView.register(ContentTypeSettingCell.self, forCellWithReuseIdentifier: ContentTypeSettingCell.id)
+        collectionView.backgroundColor = .clear
+        collectionView.showsVerticalScrollIndicator = false
+        collectionView.dataSource = self
+        collectionView.delegate = self
+    }
+    
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        coordinator.animateAlongsideTransition(in: nil, animation: nil, completion: { [weak self] context in
+            self?.collectionView.collectionViewLayout.invalidateLayout()
+        })
+    }
+    
+    @objc func closeButtonTapped() {
+        dismiss(animated: true, completion: nil)
+    }
+}
+
+extension GIFSettingsViewController: UICollectionViewDelegateFlowLayout {
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        let section = settings[indexPath.section]
+        return CGSize(width: collectionView.bounds.size.width / CGFloat(section.type.columns), height: section.type.itemHeight)
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
+        return UIEdgeInsets(top: 0, left: 0, bottom: 20.0, right: 0)
+    }
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="15702" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="15704"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="LanguageOptionsPopOverView" customModule="Puur" customModuleProvider="target">
+            <connections>
+                <outlet property="contentView" destination="d95-gi-eFo" id="fQE-Pz-aoA"/>
+                <outlet property="mainTableView" destination="U9Q-lJ-Mxr" id="Ork-6i-5az"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="d95-gi-eFo">
+            <rect key="frame" x="0.0" y="0.0" width="600" height="306"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="U9Q-lJ-Mxr">
+                    <rect key="frame" x="0.0" y="44" width="600" height="228"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                </tableView>
+            </subviews>
+            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <constraints>
+                <constraint firstItem="U9Q-lJ-Mxr" firstAttribute="top" secondItem="pE3-vi-lxH" secondAttribute="top" id="5by-21-hE5"/>
+                <constraint firstItem="pE3-vi-lxH" firstAttribute="trailing" secondItem="U9Q-lJ-Mxr" secondAttribute="trailing" id="Wcv-lt-goL"/>
+                <constraint firstItem="pE3-vi-lxH" firstAttribute="bottom" secondItem="U9Q-lJ-Mxr" secondAttribute="bottom" id="q5l-mq-HIl"/>
+                <constraint firstItem="U9Q-lJ-Mxr" firstAttribute="leading" secondItem="pE3-vi-lxH" secondAttribute="leading" id="tQb-AS-5fT"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <viewLayoutGuide key="safeArea" id="pE3-vi-lxH"/>
+            <point key="canvasLocation" x="17.906295754026353" y="-138.2421875"/>
+        </view>
+    </objects>
+</document>

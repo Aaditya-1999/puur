@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="15702" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="fqB-3Q-T6b">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="15704"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--TutorialVC-->
+        <scene sceneID="sUD-Pg-Pwm">
+            <objects>
+                <viewController storyboardIdentifier="TutorialVC" id="fqB-3Q-T6b" customClass="TutorialVC" customModule="Puur" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="umD-bX-hqo">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" pagingEnabled="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="wuS-Em-G9A">
+                                <rect key="frame" x="0.0" y="0.0" width="414" height="732"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="1Ij-kl-fc9">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells/>
+                            </collectionView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WeU-Z1-gGL">
+                                <rect key="frame" x="10" y="747" width="30" height="30"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="30" id="0gK-bn-0fF"/>
+                                    <constraint firstAttribute="height" constant="30" id="1mI-hz-g5T"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <color key="tintColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <state key="normal" image="chevron.left" catalog="system">
+                                    <color key="titleColor" red="0.61176470589999998" green="0.61176470589999998" blue="0.61176470589999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                                <connections>
+                                    <action selector="previousButtonTapped:" destination="fqB-3Q-T6b" eventType="touchUpInside" id="qzr-yD-oYp"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vjK-Cs-n4X">
+                                <rect key="frame" x="374" y="747" width="30" height="30"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="30" id="bc9-PX-xYE"/>
+                                    <constraint firstAttribute="height" constant="30" id="haf-bB-cEW"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <color key="tintColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <state key="normal" image="chevron.right" catalog="system">
+                                    <color key="titleColor" red="0.18823529410000001" green="0.21960784310000001" blue="0.5568627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                                <connections>
+                                    <action selector="nextButtonTapped:" destination="fqB-3Q-T6b" eventType="touchUpInside" id="uzF-PO-OuL"/>
+                                </connections>
+                            </button>
+                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" translatesAutoresizingMaskIntoConstraints="NO" id="fzi-qi-IOj">
+                                <rect key="frame" x="116" y="742" width="182" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="182" id="KCr-Sd-dIy"/>
+                                    <constraint firstAttribute="height" constant="40" id="aPC-Lp-hYT"/>
+                                </constraints>
+                                <color key="pageIndicatorTintColor" red="0.28235294117647058" green="0.039215686274509803" blue="0.36470588235294116" alpha="0.34843214897260272" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="currentPageIndicatorTintColor" red="0.28235294117647058" green="0.039215686274509803" blue="0.36470588235294116" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </pageControl>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Y5L-Q1-tcb">
+                                <rect key="frame" x="50" y="807" width="314" height="40"/>
+                                <color key="backgroundColor" red="0.28235294117647058" green="0.039215686274509803" blue="0.36470588235294116" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="73e-Wd-1o4"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                <state key="normal" title="Get Started">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="fzi-qi-IOj" firstAttribute="bottom" secondItem="vjK-Cs-n4X" secondAttribute="bottom" constant="5" id="23u-6l-RzZ"/>
+                            <constraint firstItem="Di6-xl-H8e" firstAttribute="bottom" secondItem="Y5L-Q1-tcb" secondAttribute="bottom" constant="15" id="5Up-fM-aIH"/>
+                            <constraint firstItem="WeU-Z1-gGL" firstAttribute="leading" secondItem="Di6-xl-H8e" secondAttribute="leading" constant="10" id="Duz-Hf-0QM"/>
+                            <constraint firstItem="WeU-Z1-gGL" firstAttribute="top" secondItem="wuS-Em-G9A" secondAttribute="bottom" constant="15" id="KWT-Pk-0Z3"/>
+                            <constraint firstItem="Y5L-Q1-tcb" firstAttribute="leading" secondItem="Di6-xl-H8e" secondAttribute="leading" constant="50" id="M5T-Xq-hd4"/>
+                            <constraint firstItem="wuS-Em-G9A" firstAttribute="top" secondItem="umD-bX-hqo" secondAttribute="top" id="TOi-Ur-fzN"/>
+                            <constraint firstItem="Di6-xl-H8e" firstAttribute="trailing" secondItem="Y5L-Q1-tcb" secondAttribute="trailing" constant="50" id="V4P-2e-6N7"/>
+                            <constraint firstItem="Di6-xl-H8e" firstAttribute="trailing" secondItem="vjK-Cs-n4X" secondAttribute="trailing" constant="10" id="cGd-Eh-OLV"/>
+                            <constraint firstItem="Y5L-Q1-tcb" firstAttribute="top" secondItem="fzi-qi-IOj" secondAttribute="bottom" constant="25" id="cIh-Va-ofs"/>
+                            <constraint firstItem="fzi-qi-IOj" firstAttribute="bottom" secondItem="WeU-Z1-gGL" secondAttribute="bottom" constant="5" id="f0Y-Jl-d60"/>
+                            <constraint firstItem="wuS-Em-G9A" firstAttribute="leading" secondItem="Di6-xl-H8e" secondAttribute="leading" id="hU3-PB-FER"/>
+                            <constraint firstItem="Di6-xl-H8e" firstAttribute="trailing" secondItem="wuS-Em-G9A" secondAttribute="trailing" id="jcZ-GZ-rFX"/>
+                            <constraint firstItem="fzi-qi-IOj" firstAttribute="centerX" secondItem="wuS-Em-G9A" secondAttribute="centerX" id="lwM-JR-eJd"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="Di6-xl-H8e"/>
+                    </view>
+                    <connections>
+                        <outlet property="getStartedButton" destination="Y5L-Q1-tcb" id="Wsm-39-3Ic"/>
+                        <outlet property="nextButton" destination="vjK-Cs-n4X" id="t7T-z2-c0W"/>
+                        <outlet property="previousButton" destination="WeU-Z1-gGL" id="whh-Nj-ZJq"/>
+                        <outlet property="tutorialCollectionView" destination="wuS-Em-G9A" id="Gr6-yH-QI7"/>
+                        <outlet property="tutorialPageController" destination="fzi-qi-IOj" id="RQT-Ut-any"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="qmH-Kx-rOW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-368.11594202898556" y="-61.607142857142854"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="chevron.left" catalog="system" width="48" height="64"/>
+        <image name="chevron.right" catalog="system" width="48" height="64"/>
+    </resources>
+</document>

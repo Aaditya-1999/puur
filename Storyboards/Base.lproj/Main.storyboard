@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina5_9" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="HVD Fonts - BrandonText-Medium.otf">
+            <string>BrandonText-Medium</string>
+        </array>
+        <array key="HVD Fonts - BrandonText-Regular.otf">
+            <string>BrandonText-Regular</string>
+        </array>
+        <array key="PlayfairDisplay-Bold.ttf">
+            <string>PlayfairDisplay-Bold</string>
+        </array>
+    </customFonts>
+    <scenes>
+        <!--Landing View Controller-->
+        <scene sceneID="1Pk-Lr-aab">
+            <objects>
+                <viewController storyboardIdentifier="LandingViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="QNU-XG-Y1J" customClass="LandingViewController" customModule="PUUR" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="gB9-MP-Gqd">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="NewLandingOct" translatesAutoresizingMaskIntoConstraints="NO" id="MZ8-yK-bdu">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="511.66666666666669"/>
+                                <color key="backgroundColor" name="AppBasicBG"/>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="PUUR" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DR9-1N-JE2">
+                                <rect key="frame" x="147" y="536.66666666666663" width="81.333333333333314" height="40"/>
+                                <fontDescription key="fontDescription" name="PlayfairDisplay-Bold" family="Playfair Display" pointSize="30"/>
+                                <color key="textColor" name="rgb35_31_32"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="5 Min Dyad Meditation" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="44G-2u-f2a">
+                                <rect key="frame" x="118.33333333333333" y="581.66666666666663" width="138.33333333333337" height="19.666666666666629"/>
+                                <fontDescription key="fontDescription" name="BrandonText-Regular" family="Brandon Text" pointSize="14"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xFe-VU-3mC">
+                                <rect key="frame" x="37.666666666666657" y="779" width="300" height="50"/>
+                                <color key="backgroundColor" name="rgb35_31_32"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="vju-SL-Pjf"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="BrandonText-Medium" family="Brandon Text" pointSize="17"/>
+                                <state key="normal" title="GET STARTED">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                        <real key="value" value="1"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                        <color key="value" systemColor="labelColor"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="getStartedTapped:" destination="QNU-XG-Y1J" eventType="touchUpInside" id="IcH-22-S8c"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5Iw-a5-nZA">
+                                <rect key="frame" x="37.666666666666657" y="844" width="300" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="W6V-xx-GQz"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="BrandonText-Medium" family="Brandon Text" pointSize="17"/>
+                                <state key="normal" title="LOG IN">
+                                    <color key="titleColor" name="rgb49_50_53"/>
+                                </state>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                        <real key="value" value="0.80000000000000004"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                        <color key="value" name="rgb35_31_32"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="loginTapped:" destination="QNU-XG-Y1J" eventType="touchUpInside" id="TZv-7e-Jdh"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="7rl-9A-uR9"/>
+                        <color key="backgroundColor" name="AppBasicBG"/>
+                        <constraints>
+                            <constraint firstItem="MZ8-yK-bdu" firstAttribute="height" secondItem="gB9-MP-Gqd" secondAttribute="height" multiplier="0.63" id="1l7-xX-6qV"/>
+                            <constraint firstItem="xFe-VU-3mC" firstAttribute="bottom" secondItem="5Iw-a5-nZA" secondAttribute="top" constant="-15" id="3OP-6W-q1a"/>
+                            <constraint firstItem="xFe-VU-3mC" firstAttribute="width" secondItem="5Iw-a5-nZA" secondAttribute="width" id="4pz-iX-h08"/>
+                            <constraint firstItem="7rl-9A-uR9" firstAttribute="bottom" secondItem="5Iw-a5-nZA" secondAttribute="bottom" constant="-150" id="Cvw-4t-lCe"/>
+                            <constraint firstItem="5Iw-a5-nZA" firstAttribute="centerX" secondItem="7rl-9A-uR9" secondAttribute="centerX" id="EUD-g7-5ZA"/>
+                            <constraint firstItem="xFe-VU-3mC" firstAttribute="centerX" secondItem="5Iw-a5-nZA" secondAttribute="centerX" id="RAT-u2-Dbb"/>
+                            <constraint firstItem="MZ8-yK-bdu" firstAttribute="trailing" secondItem="gB9-MP-Gqd" secondAttribute="trailing" id="RUe-MW-bTW"/>
+                            <constraint firstItem="44G-2u-f2a" firstAttribute="centerX" secondItem="DR9-1N-JE2" secondAttribute="centerX" id="VhI-K7-byE"/>
+                            <constraint firstItem="5Iw-a5-nZA" firstAttribute="width" secondItem="gB9-MP-Gqd" secondAttribute="width" multiplier="0.8" id="Yby-CO-be1"/>
+                            <constraint firstItem="DR9-1N-JE2" firstAttribute="top" secondItem="MZ8-yK-bdu" secondAttribute="bottom" constant="25" id="auM-m3-hpR"/>
+                            <constraint firstItem="DR9-1N-JE2" firstAttribute="bottom" secondItem="44G-2u-f2a" secondAttribute="top" constant="-5" id="fAj-lu-zsA"/>
+                            <constraint firstItem="MZ8-yK-bdu" firstAttribute="leading" secondItem="gB9-MP-Gqd" secondAttribute="leading" id="ryy-zR-CWM"/>
+                            <constraint firstItem="MZ8-yK-bdu" firstAttribute="top" secondItem="gB9-MP-Gqd" secondAttribute="top" id="uKi-LF-LUd"/>
+                            <constraint firstItem="DR9-1N-JE2" firstAttribute="centerX" secondItem="7rl-9A-uR9" secondAttribute="centerX" id="wNh-3v-YRa"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="appTitleLabel" destination="DR9-1N-JE2" id="D7H-AC-WdP"/>
+                        <outlet property="bgImageView" destination="MZ8-yK-bdu" id="I6p-0I-D3Y"/>
+                        <outlet property="getStartedButton" destination="xFe-VU-3mC" id="QFk-Ve-Fj9"/>
+                        <outlet property="logInButton" destination="5Iw-a5-nZA" id="IcB-CH-crc"/>
+                        <outlet property="loginBtnBottom" destination="Cvw-4t-lCe" id="PiQ-NS-Nca"/>
+                        <outlet property="tagLineLabel" destination="44G-2u-f2a" id="cSv-qS-bBT"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="6HW-wZ-BvS" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1602" y="75"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="NewLandingOct" width="1728" height="2304"/>
+        <namedColor name="AppBasicBG">
+            <color red="0.9882352941176471" green="0.95686274509803926" blue="0.95294117647058818" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="rgb35_31_32">
+            <color red="0.13725490196078433" green="0.12156862745098039" blue="0.12549019607843137" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="rgb49_50_53">
+            <color red="0.19215686274509805" green="0.19607843137254902" blue="0.20784313725490197" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

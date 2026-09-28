@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Regular.ttf">
+            <string>SourceSansPro-Regular</string>
+        </array>
+        <array key="SourceSansPro-SemiBold.ttf">
+            <string>SourceSansPro-SemiBold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="208" id="KGk-i7-Jjw" customClass="SlotCell" customModule="PUUR" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="376" height="208"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="376" height="208"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tzK-JF-5do">
+                        <rect key="frame" x="0.0" y="0.0" width="376" height="198"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Ep-a3-P7L">
+                                <rect key="frame" x="20" y="18" width="40.5" height="22"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="22" id="s1W-yT-H3e"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="SourceSansPro-SemiBold" family="Source Sans Pro" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pick a time" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iPs-BI-ge1">
+                                <rect key="frame" x="20" y="48" width="69" height="8.5"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="15"/>
+                                <color key="textColor" red="0.13725490196078433" green="0.12156862745098039" blue="0.12549019607843137" alpha="0.80000000000000004" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <stackView opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" alignment="center" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="VlB-uE-RJe">
+                                <rect key="frame" x="262" y="37" width="94" height="31"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="V5g-RM-wBM">
+                                        <rect key="frame" x="0.0" y="0.0" width="79" height="31"/>
+                                        <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="15"/>
+                                        <state key="normal" title="Change date">
+                                            <color key="titleColor" name="rgb35_31_32"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="changeDateButton:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="9pz-XY-830"/>
+                                        </connections>
+                                    </button>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="icNextTimeArrow" translatesAutoresizingMaskIntoConstraints="NO" id="m18-SM-Axv">
+                                        <rect key="frame" x="84" y="11.5" width="10" height="8"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="8" id="PhL-Gv-Ike"/>
+                                        </constraints>
+                                    </imageView>
+                                </subviews>
+                            </stackView>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="f7v-Df-Mda">
+                                <rect key="frame" x="20" y="87.5" width="336" height="95.5"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" priority="999" constant="95.5" id="9bQ-V1-xA4"/>
+                                </constraints>
+                                <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="Kfn-YN-m2L">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                            </collectionView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="icLock" translatesAutoresizingMaskIntoConstraints="NO" id="Kfo-OP-8cW">
+                                <rect key="frame" x="341" y="17" width="15" height="15"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="15" id="YbU-2U-fkS"/>
+                                    <constraint firstAttribute="height" constant="15" id="zMu-AN-k2g"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="f7v-Df-Mda" secondAttribute="bottom" constant="15" id="0Lg-y9-QqQ"/>
+                            <constraint firstItem="f7v-Df-Mda" firstAttribute="top" secondItem="iPs-BI-ge1" secondAttribute="bottom" constant="31" id="7Z6-yU-oO2"/>
+                            <constraint firstItem="2Ep-a3-P7L" firstAttribute="top" secondItem="tzK-JF-5do" secondAttribute="top" constant="18" id="CoS-ge-MkV"/>
+                            <constraint firstItem="iPs-BI-ge1" firstAttribute="top" secondItem="2Ep-a3-P7L" secondAttribute="bottom" constant="8" id="Jzg-9E-Rze"/>
+                            <constraint firstItem="VlB-uE-RJe" firstAttribute="top" secondItem="Kfo-OP-8cW" secondAttribute="bottom" constant="5" id="Trk-iD-Sa8"/>
+                            <constraint firstItem="Kfo-OP-8cW" firstAttribute="trailing" secondItem="VlB-uE-RJe" secondAttribute="trailing" id="Tte-KK-eHz"/>
+                            <constraint firstAttribute="trailing" secondItem="VlB-uE-RJe" secondAttribute="trailing" constant="20" id="Um7-yY-1ly"/>
+                            <constraint firstItem="2Ep-a3-P7L" firstAttribute="leading" secondItem="tzK-JF-5do" secondAttribute="leading" constant="20" id="WGC-Bq-hy4"/>
+                            <constraint firstItem="f7v-Df-Mda" firstAttribute="leading" secondItem="iPs-BI-ge1" secondAttribute="leading" id="Y6n-BS-kvH"/>
+                            <constraint firstItem="f7v-Df-Mda" firstAttribute="trailing" secondItem="VlB-uE-RJe" secondAttribute="trailing" id="ZaX-kC-BbC"/>
+                            <constraint firstItem="iPs-BI-ge1" firstAttribute="leading" secondItem="2Ep-a3-P7L" secondAttribute="leading" id="gVA-Y9-Wij"/>
+                            <constraint firstItem="VlB-uE-RJe" firstAttribute="centerY" secondItem="iPs-BI-ge1" secondAttribute="centerY" id="okQ-c5-2bU"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="tzK-JF-5do" secondAttribute="bottom" constant="10" id="0L3-yP-Pig"/>
+                    <constraint firstAttribute="trailing" secondItem="tzK-JF-5do" secondAttribute="trailing" id="PTw-2s-0D4"/>
+                    <constraint firstItem="tzK-JF-5do" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="kyx-oO-zJi"/>
+                    <constraint firstItem="tzK-JF-5do" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="pOh-14-Cyd"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="changeDateBtn" destination="V5g-RM-wBM" id="p13-Pw-z6f"/>
+                <outlet property="changeDateView" destination="VlB-uE-RJe" id="M6o-gd-Bkz"/>
+                <outlet property="collectionHeight" destination="9bQ-V1-xA4" id="qK0-R1-6MB"/>
+                <outlet property="dateLabel" destination="2Ep-a3-P7L" id="wNQ-ET-iPY"/>
+                <outlet property="holderview" destination="tzK-JF-5do" id="KEM-Qq-gS2"/>
+                <outlet property="lockImageView" destination="Kfo-OP-8cW" id="TWS-IS-GXn"/>
+                <outlet property="pickLabel" destination="iPs-BI-ge1" id="of8-Or-ieg"/>
+                <outlet property="slotCollectionView" destination="f7v-Df-Mda" id="5xP-zi-wxW"/>
+            </connections>
+            <point key="canvasLocation" x="-101.44927536231884" y="95.758928571428569"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="icLock" width="12.5" height="14.5"/>
+        <image name="icNextTimeArrow" width="10" height="16"/>
+        <namedColor name="rgb35_31_32">
+            <color red="0.13725490196078433" green="0.12156862745098039" blue="0.12549019607843137" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

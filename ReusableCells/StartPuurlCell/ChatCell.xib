@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="SourceSansPro-Regular.ttf">
+            <string>SourceSansPro-Regular</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="112" id="KGk-i7-Jjw" customClass="ChatCell" customModule="PUUR" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="477" height="112"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="477" height="112"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zdQ-ym-hnX">
+                        <rect key="frame" x="91.5" y="11" width="369" height="101"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vFQ-eZ-dlB">
+                                <rect key="frame" x="16.5" y="16" width="340.5" height="69"/>
+                                <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="16"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="vFQ-eZ-dlB" secondAttribute="trailing" constant="12" id="Fzg-VF-kTc"/>
+                            <constraint firstItem="vFQ-eZ-dlB" firstAttribute="leading" secondItem="zdQ-ym-hnX" secondAttribute="leading" constant="16.699999999999999" id="TQh-Cx-Su9"/>
+                            <constraint firstAttribute="bottom" secondItem="vFQ-eZ-dlB" secondAttribute="bottom" constant="16" id="ior-Xa-yhY"/>
+                            <constraint firstItem="vFQ-eZ-dlB" firstAttribute="top" secondItem="zdQ-ym-hnX" secondAttribute="top" constant="16" id="y77-rE-E8w"/>
+                        </constraints>
+                    </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2BK-7Y-Ijb">
+                        <rect key="frame" x="30" y="112" width="417" height="0.0"/>
+                        <constraints>
+                            <constraint firstAttribute="height" id="AJh-fm-kAa"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" name="SourceSansPro-Regular" family="Source Sans Pro" pointSize="16"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="2BK-7Y-Ijb" secondAttribute="trailing" constant="30" id="6bK-07-efo"/>
+                    <constraint firstAttribute="bottom" secondItem="2BK-7Y-Ijb" secondAttribute="bottom" id="7cf-Zs-28g"/>
+                    <constraint firstItem="zdQ-ym-hnX" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="11" id="DIm-pl-vAC"/>
+                    <constraint firstItem="zdQ-ym-hnX" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="91.5" id="FW4-B5-Ntb"/>
+                    <constraint firstItem="2BK-7Y-Ijb" firstAttribute="top" secondItem="zdQ-ym-hnX" secondAttribute="bottom" id="WIU-Tf-FS1"/>
+                    <constraint firstAttribute="trailing" secondItem="zdQ-ym-hnX" secondAttribute="trailing" constant="16.5" id="X9F-16-HIw"/>
+                    <constraint firstItem="2BK-7Y-Ijb" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="30" id="yD6-dL-dCk"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="bottmHintHeight" destination="AJh-fm-kAa" id="bT7-Lg-hMA"/>
+                <outlet property="bottomHintLabel" destination="2BK-7Y-Ijb" id="h22-62-Dvs"/>
+                <outlet property="bottomHintTop" destination="WIU-Tf-FS1" id="vhC-zZ-SfX"/>
+                <outlet property="msgLabel" destination="vFQ-eZ-dlB" id="ZeL-g6-Icx"/>
+                <outlet property="outerView" destination="zdQ-ym-hnX" id="eHC-s1-sse"/>
+                <outlet property="topHeight" destination="DIm-pl-vAC" id="Gb0-LL-syR"/>
+            </connections>
+            <point key="canvasLocation" x="351.44927536231887" y="42.857142857142854"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
