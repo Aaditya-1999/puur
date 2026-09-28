@@ -1,0 +1,346 @@
+/*
+ Localize.strings
+ Created by Admin on 17/06/2020.
+ */
+
+// MARK: - App Title
+//===================
+"newProject" = "PUUR";
+
+// MARK: - UIViewController Extension
+//=================================
+"ChooseOptions" = "Choose Options";
+"Camera" = "Camera";
+"CameraNotAvailable" = "Camera not available";
+"ChooseImage" = "Choose image";
+"ChooseFromGallery" = "Choose from Gallery";
+"TakePhoto" = "Take photo";
+"Cancel" = "Cancel";
+"Alert" = "Alert";
+"RestrictedFromUsingCamera" = "You have been restricted from using the camera on this device without camera access this feature wont work.";
+"ChangePrivacySettingAndAllowAccessToCamera" = "Please change your privacy setting from the Settings app and allow access to camera for your app.";
+"RestrictedFromUsingLibrary" = "You have been restricted from using the photo library on this device Without camera access this feature wont work.";
+"ChangePrivacySettingAndAllowAccessToLibrary" = "Please change your privacy setting from the Settings app and allow access to library for your app.";
+"ChangePrivacySettingAndAllowAccessToLocation" = "Please change your privacy setting from the Settings app and allow access to location for your app.";
+
+"removePhoto" = "Remove";
+"openCameraGallery" = "Open Camera & Gallery";
+"sessionExpired" = "Your session has been expired";
+"accountBlocked" = "Your account has been blocked";
+"addImage" = "Add Image";
+"openCamera" = "Open Camera";
+"ok" = "OK";
+"Settings" = "Settings";
+"somethingWentWrong" = "Our server did not respond. Please try again";
+"invalidUrlParams" = "Url or parameters not valid";
+"NoDataFound" = "No Data Found";
+"enterValidPassword" = "Please enter password more than 7 characters";
+"enterPassword" = "Enter password";
+"enterEmailAddress" = "Enter email";
+"enterCorrectEmailAddress" = "Please enter correct emmail address";
+"oopsNotARegisteredUser" = "Oops! Seems like you are not a registered PUUR user";
+"pleaseEnterValidEmail" = "Please enter a valid email";
+"pleaseEnterValidLengthPassword" = "Password must be greater than 7 characters";
+"pleaseEnterValidPassword" = "Please enter a password with atleast 8 characters and one uppercase, one lowercase and one special character";
+"pleaseEnterPassword" = "Please enter password";
+"pleaseLoginValidEmail" = "Please log in with a valid email";
+"postedSuccessfully" = "Posted successfully";
+"pleaseConfirmPassword" = "Please confirm your password";
+"pleaseConfirmPasswordNotMatch" = "Sorry, your passwords do not match."; 
+"pleaseEnterMobileNumberOrEmail" = "Please enter mobile number or email";
+"pleaseEnterValidPhoneNumber" = "Please enter valid mobile number.";
+"phoneNumberCountLimit" = "Mobile number must be of minimum 6 digits";
+"pleaseEnterValidEmailOrPassword" = "Please enter valid email and password.";
+"userIsAlreadyRegistered" = "Mobile number associated with another account.";
+//"Seems like you're already a registered PUUR user. Try login instead.";
+"youHaveBeenBlockedByAdmin" = "Oops! Your request can't be completed as you have been blocked by the Admin";
+"emailOrPasswordIsIncorrect" = "Oops! Seems like you've entered wrong email or password.";
+"notARegisteredUser" = "Oops! Seems like you are not a registered PUUR user.";
+"emailOrPhoneNumber" = "Email or Phone number";
+"forgotYourPasword" = "Forgot your password";
+"resetPasswordMailSentSuccessfullyToYourEmailAddress" = "Check your inbox! \n A link to reset your password has been sent to ";
+"pleaseEnterValidEmailOrPhoneNumber" = "Please enter valid email or mobile number";
+"passwordIsRequired" = "Password is required";
+"emailIsRequired" = "Email is required";
+// MARK: - APP SPECIFIC
+//=================================
+"puur" = "PUUR";
+"compassionateInquiry" = "Compassionate inquiry";
+"courageousSharing" = "Courageous sharing";
+"empatheticListening" = "Empathetic listening";
+"5MinDyadMeditation" = "10-Min Medical-Grade Co-Regulation";
+//"5MinDyadMeditation" = "10-Min Co-Regulation Calls";
+//"5MinDyadMeditation" = "10-Min Somatic Co-Experiencing";
+//"5MinDyadMeditation" = "10-Min Somatic Heart Sharing Calls";
+//"5MinDyadMeditation" = "10-Min Therapeutic Calls";
+//"5MinDyadMeditation" = "10-Min Heart-Sharing Calls";
+//"5MinDyadMeditation" = "10-Min Zen Conversations";
+//"5MinDyadMeditation" = "10-Min Power Conversations";
+//"10-Min Dyad Meditation";//"10-Min Talk Meditation";
+"getStarted" = "Get started";
+"logIn" = "Log in";
+"whatBringsYouToPUUR" = "What brings you to PUUR? ";
+"chooseAllThatApply" = "Choose all that apply";
+"reduceAnxietyStress" = "Reduce anxiety & stress";
+"boostEQSuccess" = "Boost EQ & success";
+"betterSleep" = "Better sleep";
+"sharpenFocusMemory" = "Sharpen focus & memory";
+"increaseHappiness" = "Increase happiness";
+"improveRelationships" = "Improve relationships";
+"buildResilienceGrit" = "Build resilience & grit";
+"next" = "Next";
+"howWouldYouLikeToContinue" = "How would you like to continue?";
+"phone" = "Phone";
+"facebook" = "Facebook";
+"apple" = "Apple";
+"google" = "Google";
+"email" = "Email";
+"yourNumber" = "Your number";
+"weWillTextACodeToConfirmYourNumberr" = "We’ll text a code to confirm your number";
+
+"otp_has_been_resend_to_your_number" = "Code has been sent to your mobile number";
+"lastName" = "Last name";
+"firstName" = "First name";
+
+"validOTP" = "Please enter valid OTP";
+"pleaseEnterValidData" = "Please enter valid data";
+"password" = "Password";
+"verificationCode" = "Verification code";
+"enterTheCodeWeSentTo" = "Enter the code we sent to ";
+"didntGetAnSMS" = "Didn’t get an SMS?";
+"sendAgain" = "Send again";
+"callMe" = "Call me";
+"instead" = "instead";
+"haveAnAccountLogin" = "Have an account? Log in ";
+"passwordStrengthgood" = "Password Strength: good";
+"passwordStrengthweak" = "Password strength: weak";
+"backToLogin" = "Back to Log in";
+"yesNotifyMe" = "Yes, notify me";
+"skip" = "Skip";
+"weCanLetYouKnowWhenSomeoneMessagesYouOrNotifyYouAboutOtherImportantActivity" = "We can let you know when your PUUR pal messages you, and remind you when it's time to PUUR so you won't miss a call";
+"turnOnPushNotifications" = "Turn on push notifications";
+"PUURInsider" = "PUUR insider";
+
+
+"welcome" = "welcome";
+"weAreGladYouAreHere" = "Glad you’re here!";
+//"We’re glad you’re here";
+//"We’re happy you’re here";
+"welcomeDescription" = "Modern life pushes our nervous systems beyond their limits into dysregulation…\n\nPUUR delivers medical-grade co-regulation in just 10 minutes, whenever you need.";
+
+//"Congratulations on activating your greatest gift - real conversations!";
+//"Enjoy 7 days of PUUR’s premium trial. Upgrade anytime for as low as $6.67/month. ";
+//"Let’s feel great, do great, fast, by starting your PUUR!";
+"letsUsBeginPUURMasterClass" = "Now, let’s begin with the PUUR MasterClass. ";
+"begin" = "Begin";
+"call" = "Call";
+"plsSelectRating" = "Please select atleast one of the above option to rate your PUUR pal.";
+"sorryWeCouldntUpdateYourProfile" = "Sorry! We couldn't update your profile details. Please try again.";
+"otpSentToMail" = "Sent. Check your email";
+"weHavesentAVerificationCode" = "We sent a verification code to";
+"CreatePostPlaceholder" = "Inspire others by posting your PUUR ahas!, wisdom and wins!";
+"maxImageSelected" = "You have already selected 10 media, Please delete any one to continue.";
+"enterFirstName" = "Enter first name";
+"enterLastName" = "Enter last name";
+"hide" = "Hide";
+"show" = "Show";
+"youShallReceiveACallSoon" = "You shall receive a call soon.";
+
+"honoredstartendtime" = "Honored start & end time";
+"NoUnsolicitedAdvice" = "No unsolicited advice";
+"QuietBackground" = " Quiet background";
+"FollowedGuidelines" = " Followed guidelines";
+"BodyListening" = "Body listening";
+"Submit" = "SUBMIT";
+
+"emptyPostError" = "Post cannot be blank";
+"justNow" = "Just Now";
+"posted" = "Posted on";
+"ago" = "ago";
+"today" = "Today";
+"yesterday" = "Yesterday";
+"pleaseEnterEmailAndPassword" = "Please enter email and password";
+"passwordIsIncorrect" = "Password Is Incorrect";
+"createPassword" = "Create Password";
+"enterFirstNameAndLastName" = "Enter first name and last name";
+"communityguidelines" = "Community\nGuidelines";
+"guidelines" = "The golden rule: we treat others how we \n want to be treated. \n\nBe kind.\nBe respectful.\nHonor confidentiality.";
+"iAgree" = "I Agree";
+"readCommunityGuidelines" = "Read community guidelines";
+"coolWithAnyOne" = "I'M COOL WITH ANYONE";
+"synccalendarTitle" = "Are you sure you want to skip calendar syncing?";
+"synCalendarMsg" = "We won’t be able to find the best matches that work for your schedule";
+"yes" = "Yes";
+"defaultMessage" = "Since I started doing PUUR, I’ve been feeling happier and doing better! I think you’ll love PUUR too!\nJoin me:";
+//"Since I started doing PUUR, I’ve been feeling lighter and happier! I think you’ll love it too.\nJoin me: ";
+"notConfiguredMail" = "Complete email setup to submit feedback";//"Looks like, your email is not confgiured!";
+"notConfiguredMessage" = "Looks like, your SMS is not configured!";
+"message" = "MESSAGE";
+"share" = "Share";
+"invite" = "INVITE";
+"puurConcierge" = "PUUR CONCIERGE";
+"workingOnMatches" = "We’re working on your matches!";
+"matchedWithSeniorPals" = "For the #1 week, you’ll be matched with senior PUUR pals!";
+"extraMilesForYou" = "We’re going extra miles for you!";
+"notifiedWhenMacthesAreReady" = "You’ll be notified when macthes are ready.";
+"msg1" = "what are you feeling? Or what does stress and anxiety feel like in your body?";
+//"what are you feeling, or what does stress, anxiety or shame feel like in your body?";
+"msg2" = "What love-talk and/or shame-talk are you hearing most in your head?";
+//"What love-talk or shame-talk are you hearing most in your head?";
+"msg3" = "Thank you for listening. I will keep my mind on common humanity and doing my PUUR daily!";
+"msg4" = "Kate, let’s close our eyes. Take a medium breath in; hold it for 4. Wiggle our fingers. Wiggle our toes… and slowly exhale.";
+"masterClassCompletedLetBookYourPUUR" = "Demo completed!\nLet’s book your PUUR";
+"letsBookYourPUUR" = "Let’s book your PUUR";
+"congratulations" = "Congratulations";
+"chooseAPuurPal" = "Choose your PUUR pal";
+"msg5" = "What does freedom or safety feel like in your body? ";
+"msg6" = "What does compassion for others' suffering and your own feel like in your body? ";
+//"What does compassion for others' suffering and yourself feel like in your body? ";
+//"What does compassion for others and yourself feel like in your body?";
+"msg7" = "Now that you have been heard with empathy, what does love, joy and gratitude feel like in your body?"; 
+//"msg8" = "E.g. ”I feel small.”  “I feel a hot wash of inadequacy.”";
+//"msg8" = "E.g. “I feel small.”  “I feel a hot wash of inadequacy.”\nSay “Thank You” when you’re done";
+"msg8" = "Say “Thank You” when you’re done";
+"msg9" = "Say “Thank You” when you’re done";
+"today" = "Today";
+"tomorrow" = "Tomorrow";
+"sorrySomeErrorOccuredWhileBookingThePUURPleaseTryAgain" = "Sorry! Some error occured while booking the PUUR. Please try again.";
+"thisSlotIsNowUnavailable" = "Oops! This time is taken. Please pick a new one.";
+"PleaseCheckInternetConnection" = "Please check your internet connection and try again";
+"accountInfo" = "Account Info";
+"aboutMe" = "About Me";
+"subscription" = "Subscription";
+"notifications" = "Notifications";
+"doNotDisturb" = "Do Not Disturb";
+"giveUsFeedback" = "Give Us Feedback ";
+"faq" = "FAQ";
+"termsOfService" = "Terms of Service";
+"myPuurHours" = "My PUUR Hours";
+"alreadyBooked" = "You already have a PUUR booked for the selected time.";
+"unverified" = "Unverified";
+"verified" = "Verified";
+"add" = "Add";
+"emailVerified" = "Email Verified";
+"updateEmail" = "Update email";
+"updateEmailSubheading" = "You can update your email and we’ll send a verification code to this email. ";
+"verifyEmailHeading" = "Verify your email";
+"verifyEmailSubHeading" = "Please verfiy your email address using the verify button below. This will help to recover your account if you change your phone number";
+"updateEmailMsg" = "Are you sure you want to update the email";
+"phoneNumber" = "Phone number";
+"phoneNumberSubHeading" = "You can update your number and we’ll send a verification code to this number. ";
+"numberVerified" = "Phone number verified";
+"updateNumber" = "Update Number";
+"updateNumberMsg" = "Are you sure you want to update the number";
+"reportPost" = "Report Post";
+"reportProfile" = "Report Profile";
+"inappropriatePhoto" = "Inappropriate Content";
+"inappropriateLanguage" = "Fake Profile";
+"solicitation" = "Harassment or Bullying";
+"scam" = "Scam or Spam";
+"itsASpam" = "Nudity or Violence";
+"itsInAppropriate" = "Hate Speech";
+"hateSpeech" = "Suicide or Self-injury";
+"defamation" = "Harassment or Bullying";
+"incitement" = "Sale of Illegal Goods";
+"report" = "Report";
+"reportPostMsg" = "We will reach out to this user to keep our community safe.";
+"reportPostTitle" = "Are you sure you want to report this post?";
+"reportUserProfileTitle" = "Are you sure you want to report this profile?";
+"verifyNow" = "Verify Now";
+"none" = "NONE";
+"weekly" = "WEEKLY";
+"monthly" = "MONTHLY";
+"biweekly" = "BI-WEEKLY";
+"daily" = "DAILY"; 
+"PUURReminders" = "PUUR Reminders";
+"soYouWontMissYourPUUR" = "So you won’t miss your PUUR";
+"invitations" = "Invitations";
+"whenAnInvitationIsReceived" = "When an invitation is received";
+"newsfeed" = "Newsfeed";
+"stayTunedWhenPeopleReactToYourActivities" = "Stay tuned when people react to your activities";
+"PUURNews&Offers" = "PUUR News & Offers";
+"newsPromosAndNewFeaturesForYou" = "News, promos and new features for you";
+"pushNotification" = "Push notifications" ;
+"emailNotification" = "Email notifications" ;
+"calendarSync" = "PUUR Would Like to Access Your Calendar";
+"calendarMsgForSync" = "We'll find pals based on your schedule and add PUUR to your calendar";
+"newUserRatingless4" = "Let's make it better!\nMore matches for you";
+"newUserRating4" = "Keep feeling great!\nMore matches for you";
+"weAreWorkingOnYourMatches" = "We’re working on your matches!";
+"ForTheNext5PuurYouWillBeMatchedWithSeniorPals" = "For the next 5 PUUR, you'll be matched with senior PUUR pals!";
+"weAreStillWorkingOnIt" = "We're still working on it!";
+"youWillNotifyWhenMatchesAreReady" = "You'll be notified when matches are ready.";
+"TermsAndCondionAndPrivacyPolicy" = "By continuing, I agree to PUUR’s Terms and Conditions and Privacy Policy.";
+
+// Notification regarding
+"noNewNotifications" = "No notifications yet";
+
+// Home Screen Top To Pot list
+"masterClassNotCompletedTitle" = "Tutorial";
+"setUpPreferencesLaterTitle" = "Setup";
+"acceptSeniorPalLaterTitle" = "Concierge";
+"remainingCommunityCounter" = "Community Locked";
+
+
+"masterClassNotCompletedBody" = "Please complete How to PUUR demo to unlock your first PUUR session";
+//"Complete PUUR demo to unlock your first PUUR session";//"Complete MasterClass to enjoy PUUR";
+"setUpPreferencesLaterBody" = "Make your PUUR the way you want it! Set preferences now";
+"acceptSeniorPalLaterBody" = "Meet your recommended PUUR pals";
+"remainingCommunityCounterBody" = "Do 2 more PUUR to unlock community access";
+
+"no" = "No";
+"logoutMessage" = "Are you sure you want to log out?";
+"logoutTitle" = "Log Out";
+"areYouSureWantToGoBack" = "If you leave this page, you'll lose your post?";
+"areYouSure" = "Are You Sure?";
+"editPost" = "Edit Post";
+"update" = "Update";
+"thisSlotIsUnavailablePleaseTryAnotherOne" = "Oops! This time is taken. Please pick a new one.";
+"attention" = "Attention";
+"pushNotificationMsg" = "We don't want you to miss a PUUR. Turn on push so we can remind you!";
+"sharperAndSmarterBrain" = "Sharper & smarter brain";
+"BetterRelationships" = "Better relationships";
+"HigherResilience" = "Higher resilience";
+"HealthierMindAndbody" = "Healthier mind & body";
+"HigherSuccessAndEQ" = "Higher success & EQ";
+"BetterSleepAndEnergy" = "Better sleep & energy";
+"MoreConfidenceAndCourage" = "More confidence & courage";
+"thankYouForYourFeedback" = "Thank you for your feedback. ";
+"syncCalendar" = "Sync Calendar";
+"deleteRecurringPUUR" = "Delete recurring PUUR";
+"UnlimitedPUURPals" = "Unlimited PUUR pals \nShare pure compassion and empathy with people around the world";
+"UnLimitedPUUR" = "Unlimited PUUR pals";
+"Puur247FeelconnectedtoMsg" = "PUUR 24/7
+Feel connected to those who get you, and be there for them too";
+"PUUR247" = "PUUR 24/7";
+"belovedEveryWhereBelongToACommunityMsg" = "Beloved everywhere
+Belong to a community of safe, loving people";
+"belovedEverywhere" = "Beloved everywhere";
+"deletePost" = "Delete Post";
+"subscriptionTermsAndPrivacyPolicy" = "PUUR subscription automatically renews unless auto-review is turned off at least 24 hours before the end of the current period ends. Payment is charged to your iTunes account. Manage subscription and switch off auto-renewal in iTunes & App Store Account Setting. Terms and Privacy Policy";
+"editRecurringEvent" = "Edit this recurring PUUR";
+"deleteMessage" = "\nTo avoid future charges, please follow steps below to cancel your subscription first:\n
+1. Open the Settings app
+2. Tap your name
+3. Tap Subscriptions
+4. Tap the subscription
+5. Tap Cancel Subscription. If there is no Cancel button or you see an expiration message in red text, the subscription is already canceled";
+"AlarmBody"="Alarm will interrupt the call audio.\nPlease stop alarms that are set to go off during your PUUR.";
+//\n\nIf an alarm does sound, hold down the Alarm > Stop. Never swipe up to snooze.";
+"AlarmMsg"="If an alarm does sound, hold down the Alarm > Stop. Never swipe up to snooze.";
+"updateAvailable" = "New Version Available";
+"updateMsg" = "PUUR app updates are available. Please upgrade to enjoy the enhanced performance.";
+"appUpdate" = "Update";
+"DontShow"="Don't show again";
+"nameEmailRequired" = "Name & Email Required";
+"nameEmailRequiredMsg" = "Please go to 👤 PROFILE to fill out your info before creating post.";
+"nameEmailRequiredForComment" = "Please go to 👤 PROFILE to fill out your info before commenting in the post.";
+"nameEmailRequiredForSharing" = "Please go to 👤 PROFILE to fill out your info before sharing the post.";
+"nameEmailRequiredForReaction" = "Please go to 👤 PROFILE to fill out your info before giving the reaction in the post.";
+"nameEmailRequiredForReport"= "Please go to 👤 PROFILE to fill out your info before reporting the post.";
+"nameEmailRequiredForLikePost"= "Please go to 👤 PROFILE to fill out your info before like the post.";
+"PostDeletedSuccessfully" = "Post deleted successfully";
+"RemovePost" = "Are you sure you want to permanently remove this post?";
+"EditPostt" = "Edit";
+"DeletePostt" = "Delete";
+"recommendations" = "Recommendations";
