@@ -1,0 +1,21 @@
+/*
+ * Reactions
+*/
+
+/** Like reaction. */
+"like" = "J'aime";
+
+/** Love reaction. */
+"love" = "J'adore";
+
+/** Haha reaction. */
+"haha" = "Haha";
+
+/** Wow reaction. */
+"wow" = "Wouah";
+
+/** Sad reaction. */
+"sad" = "Triste";
+
+/** Angry reaction. */
+"angry" = "Grrr";

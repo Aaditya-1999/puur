@@ -1,0 +1,12 @@
+/*
+ * Reactions
+*/
+
+/** The "Slide finger across" feedback. */
+"feedback.slideFingerAcross" = "Slide finger across";
+
+/** The "Release to cancel" feedback. */
+"feedback.releaseToCancel" = "Release to cancel";
+
+/** The "Tap to select a reaction" feedback. */
+"feedback.tapToSelectAReaction" = "Tap to select a reaction";

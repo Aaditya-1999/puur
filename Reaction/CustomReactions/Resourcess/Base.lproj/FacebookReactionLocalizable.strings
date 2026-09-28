@@ -1,0 +1,24 @@
+/*
+ * Reactions
+ */
+
+/** Like reaction. */
+"thumpsup" = "Like";
+
+/** Love reaction. */
+"like" = "Love";
+
+/** Haha reaction. */
+"haha" = "Haha";
+
+/** Wow reaction. */
+"wow" = "Wow";
+
+/** Sad reaction. */
+"sad" = "Sad";
+
+/** Angry reaction. */
+"angry" = "Angry";
+
+/** care reaction. */
+"care" = "Care";
