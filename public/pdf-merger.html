@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Merger — Combine PDFs Instantly</title>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh; color: #fff; padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+
+        /* Nav */
+        .nav { display: flex; justify-content: center; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+        .nav a {
+            padding: 10px 20px; border-radius: 8px; text-decoration: none;
+            font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;
+        }
+        .nav a.inactive { background: rgba(255,255,255,0.08); color: #aaa; border: 1px solid #555; }
+        .nav a.inactive:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .nav a.active { background: linear-gradient(90deg, #8e44ad, #c39bd3); color: #fff; border: 1px solid transparent; }
+
+        h1 {
+            text-align: center; font-size: 2rem; margin-bottom: 6px;
+            background: linear-gradient(90deg, #8e44ad, #c39bd3);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .subtitle { text-align: center; color: #aaa; margin-bottom: 24px; font-size: 0.9rem; }
+
+        /* Upload Area */
+        .upload-area {
+            border: 3px dashed #555; border-radius: 16px; padding: 50px 20px;
+            text-align: center; cursor: pointer; transition: all 0.3s ease;
+            background: rgba(255,255,255,0.03); margin-bottom: 24px; position: relative;
+        }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #c39bd3; background: rgba(142,68,173,0.08);
+        }
+        .upload-area svg {
+            width: 50px; height: 50px; fill: #888; margin-bottom: 12px;
+        }
+        .upload-area p { color: #888; font-size: 0.95rem; }
+        .upload-area span { color: #c39bd3; text-decoration: underline; cursor: pointer; }
+
+        /* PDF List */
+        .pdf-list {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 20px; margin-bottom: 24px;
+        }
+        .pdf-list h3 {
+            font-size: 1rem; color: #c39bd3; margin-bottom: 14px;
+            padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .pdf-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+            background: rgba(255,255,255,0.04); border-radius: 10px; margin-bottom: 8px;
+            border: 1px solid rgba(255,255,255,0.06); transition: all 0.2s;
+            cursor: grab;
+        }
+        .pdf-item:active { cursor: grabbing; }
+        .pdf-item.dragging { opacity: 0.4; border-color: #c39bd3; }
+        .pdf-item.drag-over { border-top: 2px solid #c39bd3; }
+        .pdf-item .drag-handle {
+            color: #666; font-size: 1.2rem; cursor: grab; user-select: none; flex-shrink: 0;
+        }
+        .pdf-item .pdf-icon {
+            width: 36px; height: 36px; background: rgba(142,68,173,0.2);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; color: #c39bd3; font-weight: 700; flex-shrink: 0;
+        }
+        .pdf-item .pdf-info { flex: 1; min-width: 0; }
+        .pdf-item .pdf-name {
+            font-size: 0.9rem; color: #ddd; white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis;
+        }
+        .pdf-item .pdf-meta { font-size: 0.78rem; color: #888; margin-top: 2px; }
+        .pdf-item .pdf-remove {
+            background: none; border: none; color: #888; font-size: 1.3rem;
+            cursor: pointer; padding: 4px 8px; border-radius: 6px; transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .pdf-item .pdf-remove:hover { color: #e74c3c; background: rgba(231,76,60,0.15); }
+
+        .empty-state { text-align: center; color: #666; padding: 30px 0; font-size: 0.9rem; }
+
+        /* Actions */
+        .actions {
+            display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;
+        }
+        .btn {
+            padding: 12px 28px; border: none; border-radius: 10px; font-size: 0.95rem;
+            font-weight: 700; cursor: pointer; transition: all 0.3s; text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-merge {
+            background: linear-gradient(90deg, #8e44ad, #c39bd3); color: #fff;
+        }
+        .btn-merge:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(142,68,173,0.4); }
+        .btn-clear {
+            background: rgba(255,255,255,0.08); color: #aaa; border: 1px solid #555;
+        }
+        .btn-clear:hover:not(:disabled) { background: rgba(255,255,255,0.15); color: #fff; }
+
+        /* Progress */
+        .progress-bar {
+            height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px;
+            overflow: hidden; margin-bottom: 12px; display: none;
+        }
+        .progress-bar .fill {
+            height: 100%; background: linear-gradient(90deg, #8e44ad, #c39bd3);
+            border-radius: 3px; transition: width 0.3s; width: 0%;
+        }
+
+        /* Status */
+        .status {
+            text-align: center; padding: 16px; border-radius: 12px; margin-bottom: 20px;
+            font-weight: 600; display: none;
+        }
+        .status.success { display: block; background: rgba(46,204,113,0.15); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); }
+        .status.error { display: block; background: rgba(231,76,60,0.15); color: #e74c3c; border: 1px solid rgba(231,76,60,0.3); }
+        .status.info { display: block; background: rgba(142,68,173,0.15); color: #c39bd3; border: 1px solid rgba(142,68,173,0.3); }
+
+        /* Output name */
+        .output-group {
+            display: flex; gap: 10px; align-items: center; justify-content: center; margin-bottom: 20px;
+        }
+        .output-group label { color: #aaa; font-size: 0.9rem; white-space: nowrap; }
+        .output-group input {
+            padding: 10px 14px; border: 1px solid #555; border-radius: 8px;
+            background: rgba(255,255,255,0.08); color: #fff; font-size: 0.9rem;
+            outline: none; width: 280px;
+        }
+        .output-group input:focus { border-color: #c39bd3; }
+
+        /* Stats */
+        .stats {
+            display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .stat { text-align: center; }
+        .stat .val { font-size: 1.6rem; font-weight: 700; color: #c39bd3; }
+        .stat .lbl { font-size: 0.78rem; color: #888; margin-top: 2px; }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div class="container" id="appContent">
+        <!-- Logout -->
+        <div style="text-align:right;margin-bottom:4px;">
+            <span id="userEmail" style="color:#666;font-size:0.8rem;margin-right:8px;"></span>
+            <button id="authBtn" style="padding:6px 14px;border-radius:6px;border:1px solid #555;background:rgba(255,255,255,0.08);color:#aaa;cursor:pointer;font-size:0.8rem;">Logout</button>
+        </div>
+        <!-- Nav -->
+        <div class="nav">
+            <a href="index.html" class="inactive">📐 Pixel Resizer</a>
+            <a href="shipping.html" class="inactive">🚚 Meesho Shipping Reducer</a>
+            <a href="pdf-merger.html" class="active">📄 PDF Merger</a>
+            <a href="pdf-cropper.html" class="inactive">✂️ PDF Cropper</a>
+        </div>
+
+        <h1>📄 PDF Merger</h1>
+        <p class="subtitle">Drag & drop PDFs, reorder them, and merge into a single file — 100% offline, nothing uploaded</p>
+
+        <!-- Hidden file input (outside upload area to prevent event conflicts) -->
+        <input type="file" id="fileInput" accept=".pdf" multiple style="display:none;">
+
+        <!-- Upload Area -->
+        <div class="upload-area" id="uploadArea">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+            </svg>
+            <p>Drag & drop PDF files here or <span>browse files</span></p>
+            <p style="margin-top: 8px; font-size: 0.85rem; color: #666;">Select multiple PDF files at once</p>
+        </div>
+
+        <!-- PDF List -->
+        <div class="pdf-list" id="pdfList">
+            <h3>📋 PDF Files <span id="fileCount" style="float:right;color:#888;font-weight:400;font-size:0.85rem;"></span></h3>
+            <div id="pdfItems">
+                <div class="empty-state" id="emptyState">No PDF files added yet. Upload files above to get started.</div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats" id="statsArea" style="display:none;">
+            <div class="stat"><div class="val" id="statFiles">0</div><div class="lbl">Files</div></div>
+            <div class="stat"><div class="val" id="statPages">0</div><div class="lbl">Total Pages</div></div>
+            <div class="stat"><div class="val" id="statSize">0</div><div class="lbl">Total Size</div></div>
+        </div>
+
+        <!-- Output filename -->
+        <div class="output-group">
+            <label>Output filename:</label>
+            <input type="text" id="outputName" value="merged" placeholder="merged">
+            <span style="color:#888;font-size:0.9rem;">.pdf</span>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-bar" id="progressBar"><div class="fill" id="progressFill"></div></div>
+
+        <!-- Status -->
+        <div class="status" id="status"></div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button class="btn btn-merge" id="mergeBtn" disabled onclick="mergePDFs()">Merge PDFs</button>
+            <button class="btn btn-clear" id="clearBtn" disabled onclick="clearAll()">Clear All</button>
+        </div>
+    </div>
+
+    <script>
+        const { PDFDocument } = PDFLib;
+
+        let pdfFiles = []; // { name, size, pages, data (ArrayBuffer) }
+        let dragSrcIndex = null;
+
+        // ─── Upload handling ────────────────────────────
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', e => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (!requireLoginPopup()) return;
+            handleFiles(e.dataTransfer.files);
+        });
+        fileInput.addEventListener('change', e => { if (!requireLoginPopup()) return; handleFiles(e.target.files); fileInput.value = ''; });
+
+        async function handleFiles(fileList) {
+            const statusEl = document.getElementById('status');
+            statusEl.className = 'status';
+
+            // Copy to array immediately — FileList is live and gets cleared when input resets
+            const files = Array.from(fileList);
+
+            for (const file of files) {
+                if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                    statusEl.className = 'status error';
+                    statusEl.textContent = `"${file.name}" is not a PDF file — skipped.`;
+                    continue;
+                }
+
+                try {
+                    const data = await file.arrayBuffer();
+                    const pdf = await PDFDocument.load(data, { ignoreEncryption: true });
+                    const pages = pdf.getPageCount();
+
+                    pdfFiles.push({ name: file.name, size: file.size, pages, data });
+                } catch (err) {
+                    statusEl.className = 'status error';
+                    statusEl.textContent = `Failed to read "${file.name}": ${err.message}`;
+                }
+            }
+
+            renderList();
+        }
+
+        // ─── Render PDF list ────────────────────────────
+        function renderList() {
+            const container = document.getElementById('pdfItems');
+            const empty = document.getElementById('emptyState');
+            const countEl = document.getElementById('fileCount');
+            const statsArea = document.getElementById('statsArea');
+            const mergeBtn = document.getElementById('mergeBtn');
+            const clearBtn = document.getElementById('clearBtn');
+
+            if (pdfFiles.length === 0) {
+                container.innerHTML = '<div class="empty-state" id="emptyState">No PDF files added yet. Upload files above to get started.</div>';
+                countEl.textContent = '';
+                statsArea.style.display = 'none';
+                mergeBtn.disabled = true;
+                clearBtn.disabled = true;
+                return;
+            }
+
+            mergeBtn.disabled = pdfFiles.length < 2;
+            clearBtn.disabled = false;
+            countEl.textContent = `${pdfFiles.length} file${pdfFiles.length > 1 ? 's' : ''}`;
+
+            let totalPages = 0, totalSize = 0;
+            pdfFiles.forEach(f => { totalPages += f.pages; totalSize += f.size; });
+
+            document.getElementById('statFiles').textContent = pdfFiles.length;
+            document.getElementById('statPages').textContent = totalPages;
+            document.getElementById('statSize').textContent = formatBytes(totalSize);
+            statsArea.style.display = 'flex';
+
+            container.innerHTML = '';
+            pdfFiles.forEach((file, i) => {
+                const item = document.createElement('div');
+                item.className = 'pdf-item';
+                item.draggable = true;
+                item.dataset.index = i;
+
+                item.innerHTML = `
+                    <span class="drag-handle">⠿</span>
+                    <div class="pdf-icon">PDF</div>
+                    <div class="pdf-info">
+                        <div class="pdf-name" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
+                        <div class="pdf-meta">${file.pages} page${file.pages > 1 ? 's' : ''} · ${formatBytes(file.size)}</div>
+                    </div>
+                    <button class="pdf-remove" onclick="removeFile(${i})" title="Remove">×</button>
+                `;
+
+                // Drag & drop reorder
+                item.addEventListener('dragstart', e => {
+                    dragSrcIndex = i;
+                    item.classList.add('dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                });
+                item.addEventListener('dragend', () => { item.classList.remove('dragging'); });
+                item.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    item.classList.add('drag-over');
+                });
+                item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
+                item.addEventListener('drop', e => {
+                    e.preventDefault();
+                    item.classList.remove('drag-over');
+                    if (dragSrcIndex !== null && dragSrcIndex !== i) {
+                        const moved = pdfFiles.splice(dragSrcIndex, 1)[0];
+                        pdfFiles.splice(i, 0, moved);
+                        renderList();
+                    }
+                    dragSrcIndex = null;
+                });
+
+                container.appendChild(item);
+            });
+        }
+
+        function removeFile(index) {
+            pdfFiles.splice(index, 1);
+            renderList();
+            const statusEl = document.getElementById('status');
+            statusEl.className = 'status';
+        }
+
+        function clearAll() {
+            pdfFiles = [];
+            renderList();
+            const statusEl = document.getElementById('status');
+            statusEl.className = 'status';
+        }
+
+        // ─── Merge ──────────────────────────────────────
+        async function mergePDFs() {
+            if (!requireLoginPopup()) return;
+            if (pdfFiles.length < 2) return;
+
+            const statusEl = document.getElementById('status');
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+            const mergeBtn = document.getElementById('mergeBtn');
+
+            statusEl.className = 'status info';
+            statusEl.textContent = 'Merging PDFs...';
+            progressBar.style.display = 'block';
+            progressFill.style.width = '0%';
+            mergeBtn.disabled = true;
+
+            try {
+                const merged = await PDFDocument.create();
+                const total = pdfFiles.length;
+
+                for (let i = 0; i < total; i++) {
+                    const src = await PDFDocument.load(pdfFiles[i].data, { ignoreEncryption: true });
+                    const pages = await merged.copyPages(src, src.getPageIndices());
+                    pages.forEach(page => merged.addPage(page));
+
+                    progressFill.style.width = `${Math.round(((i + 1) / total) * 100)}%`;
+                }
+
+                const mergedBytes = await merged.save();
+                const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+
+                const outputName = document.getElementById('outputName').value.trim() || 'merged';
+                const safeName = outputName.replace(/[^a-zA-Z0-9_\-\s]/g, '').trim() || 'merged';
+
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = safeName + '.pdf';
+                link.click();
+                URL.revokeObjectURL(link.href);
+
+                const totalPages = merged.getPageCount();
+                statusEl.className = 'status success';
+                statusEl.textContent = `Merged ${total} PDFs (${totalPages} pages, ${formatBytes(mergedBytes.length)}) → ${safeName}.pdf`;
+
+            } catch (err) {
+                statusEl.className = 'status error';
+                statusEl.textContent = `Merge failed: ${err.message}`;
+            } finally {
+                mergeBtn.disabled = pdfFiles.length < 2;
+                setTimeout(() => { progressBar.style.display = 'none'; }, 1500);
+            }
+        }
+
+        // ─── Helpers ────────────────────────────────────
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+    <!-- Firebase Auth -->
+    <script src="firebase-config.js"></script>
+    <script>
+        checkAuthForViewing().then(user => {
+            const authBtn = document.getElementById('authBtn');
+            if (user) {
+                document.getElementById('userEmail').textContent = user.email;
+                authBtn.textContent = 'Logout';
+                authBtn.onclick = logout;
+            } else {
+                document.getElementById('userEmail').textContent = 'Guest (View Only)';
+                authBtn.textContent = 'Login';
+                authBtn.style.background = 'linear-gradient(90deg,#f7971e,#ffd200)';
+                authBtn.style.color = '#000';
+                authBtn.style.fontWeight = '600';
+                authBtn.style.borderColor = 'transparent';
+                authBtn.onclick = () => window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

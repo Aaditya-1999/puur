@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Create User Credentials</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh; color: #fff; padding: 20px;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+
+        .back-link {
+            display: inline-block; color: #aaa; text-decoration: none; font-size: 0.85rem;
+            margin-bottom: 20px; transition: color 0.2s;
+        }
+        .back-link:hover { color: #fff; }
+
+        h1 {
+            text-align: center; font-size: 1.8rem; margin-bottom: 6px;
+            background: linear-gradient(90deg, #e74c3c, #ff6b6b);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .subtitle { text-align: center; color: #888; font-size: 0.85rem; margin-bottom: 28px; }
+
+        .card {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px; padding: 24px; margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 1rem; color: #ff6b6b; margin-bottom: 16px;
+            padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; color: #aaa; font-size: 0.85rem; margin-bottom: 6px; }
+        .form-group input {
+            width: 100%; padding: 11px 14px; border: 1px solid #555; border-radius: 10px;
+            background: rgba(255,255,255,0.08); color: #fff; font-size: 0.9rem; outline: none;
+        }
+        .form-group input:focus { border-color: #ff6b6b; }
+        .form-group input::placeholder { color: #666; }
+
+        .btn {
+            padding: 12px 24px; border: none; border-radius: 10px; font-size: 0.9rem;
+            font-weight: 700; cursor: pointer; transition: all 0.3s;
+        }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-create {
+            background: linear-gradient(90deg, #e74c3c, #ff6b6b); color: #fff;
+            width: 100%; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .btn-create:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(231,76,60,0.4); }
+        .btn-logout {
+            background: rgba(255,255,255,0.08); color: #aaa; border: 1px solid #555;
+            position: fixed; top: 20px; right: 20px;
+        }
+        .btn-logout:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+        .status {
+            text-align: center; padding: 12px; border-radius: 10px; margin-top: 14px;
+            font-size: 0.9rem; font-weight: 600; display: none;
+        }
+        .status.success { display: block; background: rgba(46,204,113,0.15); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); }
+        .status.error { display: block; background: rgba(231,76,60,0.15); color: #e74c3c; border: 1px solid rgba(231,76,60,0.3); }
+
+        .admin-info {
+            text-align: center; color: #666; font-size: 0.8rem; margin-bottom: 16px;
+        }
+        .admin-info strong { color: #aaa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="admin-login.html" class="back-link">← Back to Admin Login</a>
+        <button class="btn btn-logout" onclick="adminLogout()">Logout</button>
+
+        <h1>🔑 Admin — Create Users</h1>
+        <p class="subtitle">Create login credentials for users (no signup — admin only)</p>
+        <p class="admin-info">Logged in as: <strong id="adminEmail">...</strong></p>
+
+        <!-- Create User Form -->
+        <div class="card">
+            <h3>➕ Create New User</h3>
+            <form id="createForm" onsubmit="createUser(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="newEmail" placeholder="user@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password (min 6 characters)</label>
+                    <input type="text" id="newPassword" placeholder="Enter password" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-create" id="createBtn">Create User</button>
+            </form>
+            <div class="status" id="status"></div>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // Secondary Firebase app instance for creating users
+        // (so creating a user doesn't log out the admin)
+        const secondaryApp = firebase.initializeApp(firebaseConfig, 'secondary');
+        const secondaryAuth = secondaryApp.auth();
+
+        // Auth guard — must be logged in as admin
+        requireAdminAuth().then(user => {
+            document.getElementById('adminEmail').textContent = user.email;
+        });
+
+        // ─── Create user ────────────────────────────────────────
+        async function createUser(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('newEmail').value.trim();
+            const password = document.getElementById('newPassword').value;
+            const statusEl = document.getElementById('status');
+            const createBtn = document.getElementById('createBtn');
+
+            // Reset status
+            statusEl.className = 'status';
+            statusEl.style.display = 'none';
+            createBtn.disabled = true;
+            createBtn.textContent = 'Creating...';
+
+            let createdEmail = email;
+
+            try {
+                // Step 1: Create user in Firebase Auth via secondary app
+                await secondaryAuth.createUserWithEmailAndPassword(email, password);
+                await secondaryAuth.signOut();
+
+            } catch (err) {
+                console.error('Create user error:', err);
+                statusEl.style.display = 'block';
+                statusEl.className = 'status error';
+                statusEl.textContent = err.message || 'Failed to create user';
+                createBtn.disabled = false;
+                createBtn.textContent = 'Create User';
+                return;
+            }
+
+            // Success — show message and reset form
+            statusEl.style.display = 'block';
+            statusEl.className = 'status success';
+            statusEl.textContent = '✅ User created successfully: ' + createdEmail;
+            document.getElementById('newEmail').value = '';
+            document.getElementById('newPassword').value = '';
+            createBtn.disabled = false;
+            createBtn.textContent = 'Create User';
+
+            // Auto-hide success after 5 seconds
+            setTimeout(() => {
+                if (statusEl.classList.contains('success')) {
+                    statusEl.style.display = 'none';
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobile Hub StockFlow | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="login-body">
+    <div id="globalLoader" class="loader-overlay hidden" aria-live="polite" aria-busy="true">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+
+    <main class="auth-shell">
+      <section class="auth-hero">
+        <div class="hero-pill">Inventory Management</div>
+        <h1>Mobile Hub StockFlow</h1>
+        <p>
+          Secure, real-time stock control for main store admins, shop users, and inventory managers.
+        </p>
+        <ul>
+          <li>Realtime stock and payment tracking</li>
+          <li>Bulk stock assignment workflow</li>
+          <li>Date-wise dues and transaction analytics</li>
+        </ul>
+      </section>
+
+      <section class="auth-card-wrap">
+        <form id="loginForm" class="auth-card" novalidate>
+          <h2>Sign in</h2>
+          <p class="muted">Use your registered store account credentials.</p>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+
+          <div id="loginError" class="inline-error hidden" role="alert"></div>
+        </form>
+      </section>
+    </main>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

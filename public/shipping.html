@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meesho Shipping Reducer — Text Overlay Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh; color: #fff; padding: 20px;
+        }
+        .container { max-width: 1440px; margin: 0 auto; }
+
+        /* Nav */
+        .nav { display: flex; justify-content: center; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+        .nav a {
+            padding: 10px 20px; border-radius: 8px; text-decoration: none;
+            font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;
+        }
+        .nav a.inactive { background: rgba(255,255,255,0.08); color: #aaa; border: 1px solid #555; }
+        .nav a.inactive:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .nav a.active { background: linear-gradient(90deg, #e74c3c, #ff6b6b); color: #fff; border: 1px solid transparent; }
+
+        h1 {
+            text-align: center; font-size: 2rem; margin-bottom: 6px;
+            background: linear-gradient(90deg, #e74c3c, #ff6b6b);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .subtitle { text-align: center; color: #aaa; margin-bottom: 24px; font-size: 0.9rem; }
+
+        /* Layout */
+        .main-grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; margin-bottom: 30px; }
+        @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+
+        /* Panels */
+        .panel {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 20px;
+        }
+        .panel h3 {
+            font-size: 1rem; color: #ff6b6b; margin-bottom: 16px;
+            padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Form */
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; color: #bbb; font-size: 0.85rem; margin-bottom: 5px; }
+        .form-group select, .form-group input[type="number"], .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid #555; border-radius: 8px;
+            background: rgba(255,255,255,0.08); color: #fff; font-size: 0.9rem; outline: none;
+        }
+        .form-group select:focus, .form-group input:focus, .form-group textarea:focus { border-color: #ff6b6b; }
+        .form-group textarea { resize: vertical; min-height: 60px; font-family: inherit; }
+
+        .form-row { display: flex; gap: 10px; }
+        .form-row .form-group { flex: 1; }
+
+        .range-group { margin-bottom: 14px; }
+        .range-group label { display: flex; justify-content: space-between; color: #bbb; font-size: 0.85rem; margin-bottom: 5px; }
+        .range-group label span { color: #ff6b6b; font-weight: 700; }
+        .range-group input[type="range"] {
+            width: 100%; height: 6px; -webkit-appearance: none; appearance: none;
+            background: rgba(255,255,255,0.15); border-radius: 3px; outline: none;
+        }
+        .range-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+            background: #ff6b6b; cursor: pointer; border: 2px solid #fff;
+        }
+
+        /* Upload */
+        .upload-area {
+            border: 2px dashed #555; border-radius: 12px; padding: 28px 15px;
+            text-align: center; cursor: pointer; transition: all 0.3s; position: relative;
+            background: rgba(255,255,255,0.02); margin-bottom: 14px;
+        }
+        .upload-area:hover, .upload-area.dragover { border-color: #ff6b6b; background: rgba(255,107,107,0.05); }
+        .upload-area svg { width: 36px; height: 36px; fill: #777; margin-bottom: 6px; }
+        .upload-area p { color: #999; font-size: 0.85rem; }
+        .upload-area p span { color: #ff6b6b; font-weight: 600; }
+        .upload-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+        .original-thumb {
+            display: none; text-align: center; margin-bottom: 14px;
+            padding: 10px; background: rgba(0,0,0,0.2); border-radius: 10px;
+        }
+        .original-thumb img { max-width: 100%; max-height: 130px; border-radius: 6px; }
+        .original-thumb .info { color: #888; font-size: 0.8rem; margin-top: 5px; }
+        .original-thumb .info strong { color: #ff6b6b; }
+
+        /* Color Swatches */
+        .color-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+        .color-swatch {
+            width: 28px; height: 28px; border-radius: 5px; border: 2px solid #555;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .color-swatch:hover, .color-swatch.active { border-color: #ff6b6b; transform: scale(1.1); }
+
+        /* Text Position Options */
+        .position-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+        .pos-btn {
+            padding: 8px 4px; border: 1px solid #555; border-radius: 6px; background: rgba(255,255,255,0.05);
+            color: #aaa; font-size: 0.75rem; cursor: pointer; text-align: center; transition: all 0.2s;
+        }
+        .pos-btn:hover { border-color: #ff6b6b; color: #fff; }
+        .pos-btn.active { border-color: #ff6b6b; background: rgba(255,107,107,0.15); color: #ff6b6b; font-weight: 600; }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px; border: none; border-radius: 8px; font-size: 0.95rem;
+            font-weight: 600; cursor: pointer; transition: all 0.3s; display: inline-flex;
+            align-items: center; gap: 8px; width: 100%; justify-content: center;
+        }
+        .btn-generate { background: linear-gradient(90deg, #e74c3c, #ff6b6b); color: #fff; margin-bottom: 8px; }
+        .btn-generate:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(231,76,60,0.4); }
+        .btn-generate:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-download { background: linear-gradient(90deg, #27ae60, #2ecc71); color: #fff; margin-bottom: 8px; }
+        .btn-download:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(46,204,113,0.4); }
+        .btn-reset { background: rgba(255,255,255,0.08); color: #aaa; border: 1px solid #555; }
+        .btn-reset:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+        /* Tip */
+        .tip-box {
+            background: rgba(241,196,15,0.08); border: 1px solid rgba(241,196,15,0.2);
+            border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+            font-size: 0.78rem; color: #bbb; line-height: 1.5;
+        }
+        .tip-box strong { color: #f1c40f; }
+
+        /* Right Panel */
+        .preview-panel {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 20px;
+        }
+        .preview-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+        }
+        .preview-header h3 { font-size: 1rem; color: #ff6b6b; }
+        .preview-header .count-badge {
+            background: rgba(255,107,107,0.2); color: #ff6b6b; padding: 4px 12px;
+            border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+        }
+
+        /* Live Preview */
+        .live-preview { display: none; margin-bottom: 20px; text-align: center; }
+        .live-preview-label { color: #888; font-size: 0.8rem; margin-bottom: 8px; }
+        .live-canvas-wrap {
+            display: inline-block; border: 2px solid #444; border-radius: 8px;
+            overflow: hidden; max-width: 100%;
+        }
+        .live-canvas-wrap canvas { display: block; max-width: 100%; height: auto; }
+
+        /* Progress */
+        .progress-container { display: none; margin-bottom: 20px; }
+        .progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #e74c3c, #ff6b6b); border-radius: 3px; transition: width 0.3s; width: 0%; }
+        .progress-text { text-align: center; margin-top: 6px; color: #888; font-size: 0.8rem; }
+
+        /* Gallery */
+        .gallery {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .gallery-item {
+            background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px;
+            text-align: center; border: 1px solid rgba(255,255,255,0.06); transition: all 0.3s;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            border-color: #ff6b6b; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        .gallery-item img {
+            width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; margin-bottom: 8px;
+            background: repeating-conic-gradient(#2a2a3a 0% 25%, #333346 0% 50%) 50% / 12px 12px;
+        }
+        .gallery-item .item-label { font-weight: 600; color: #fff; font-size: 0.85rem; margin-bottom: 2px; }
+        .gallery-item .item-size { color: #888; font-size: 0.75rem; }
+        .gallery-item .item-tag {
+            display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 10px;
+            font-size: 0.7rem; font-weight: 600;
+        }
+        .tag-font { background: rgba(52,152,219,0.15); color: #3498db; }
+        .tag-color { background: rgba(155,89,182,0.15); color: #9b59b6; }
+
+        .empty-state { text-align: center; padding: 60px 20px; color: #555; }
+        .empty-state svg { width: 80px; height: 80px; fill: #333; margin-bottom: 12px; }
+        .empty-state p { font-size: 0.9rem; }
+
+        /* Preview Modal */
+        .preview-modal {
+            display: none; position: fixed; inset: 0; z-index: 9999;
+            background: rgba(0,0,0,0.85); align-items: center; justify-content: center;
+            flex-direction: column; cursor: pointer;
+        }
+        .preview-modal.visible { display: flex; }
+        .preview-modal img {
+            max-width: 90vw; max-height: 80vh; border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5); object-fit: contain;
+        }
+        .preview-modal .modal-info {
+            margin-top: 14px; text-align: center; color: #ccc; font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        .preview-modal .modal-info strong { color: #ff6b6b; }
+        .preview-modal .modal-close {
+            position: absolute; top: 20px; right: 28px; font-size: 2rem;
+            color: #999; cursor: pointer; transition: color 0.2s; background: none; border: none;
+        }
+        .preview-modal .modal-close:hover { color: #fff; }
+        .preview-modal .modal-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            font-size: 2.5rem; color: #999; cursor: pointer; background: none; border: none;
+            padding: 10px 16px; transition: color 0.2s;
+        }
+        .preview-modal .modal-nav:hover { color: #fff; }
+        .preview-modal .modal-nav.prev { left: 16px; }
+        .preview-modal .modal-nav.next { right: 16px; }
+
+        .spinner {
+            display: inline-block; width: 16px; height: 16px;
+            border: 2px solid rgba(255,255,255,0.3); border-top: 2px solid #fff;
+            border-radius: 50%; animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Stats */
+        .stats-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .stat-card {
+            flex: 1; min-width: 100px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px; padding: 12px; text-align: center;
+        }
+        .stat-card .stat-num { font-size: 1.4rem; font-weight: 700; color: #ff6b6b; }
+        .stat-card .stat-label { font-size: 0.7rem; color: #888; margin-top: 2px; }
+
+        /* Checkbox row */
+        .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+        .check-row input[type="checkbox"] { accent-color: #ff6b6b; width: 16px; height: 16px; }
+        .check-row label { color: #bbb; font-size: 0.85rem; cursor: pointer; }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div class="container" id="appContent">
+        <!-- Logout -->
+        <div style="text-align:right;margin-bottom:4px;">
+            <span id="userEmail" style="color:#666;font-size:0.8rem;margin-right:8px;"></span>
+            <button id="authBtn" style="padding:6px 14px;border-radius:6px;border:1px solid #555;background:rgba(255,255,255,0.08);color:#aaa;cursor:pointer;font-size:0.8rem;">Logout</button>
+        </div>
+        <!-- Nav -->
+        <div class="nav">
+            <a href="index.html" class="inactive">📐 Pixel Resizer</a>
+            <a href="shipping.html" class="active">🚚 Meesho Shipping Reducer</a>
+            <a href="pdf-merger.html" class="inactive">📄 PDF Merger</a>
+            <a href="pdf-cropper.html" class="inactive">✂️ PDF Cropper</a>
+        </div>
+
+        <h1>🚚 Meesho Low Shipping Charge Tool</h1>
+        <p class="subtitle">Add product name text in different fonts, colors & sizes — each photo gets a different shipping price on Meesho</p>
+
+        <div class="main-grid">
+            <!-- Left Panel -->
+            <div class="panel">
+                <h3>⚙️ Settings</h3>
+
+                <!-- Upload -->
+                <div class="upload-area" id="uploadArea">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                    <p>Drop product image or <span>browse</span></p>
+                    <input type="file" id="fileInput" accept="image/*">
+                </div>
+
+                <div class="original-thumb" id="originalThumb">
+                    <img id="thumbImg" alt="Product">
+                    <div class="info">
+                        <strong id="thumbSize"></strong><br>
+                        <span id="thumbFileSize"></span>
+                    </div>
+                </div>
+
+                <!-- Product Name / Text Input -->
+                <div class="form-group">
+                    <label>Product Name / Text to overlay <span style="color:#666;font-weight:400;">(optional)</span></label>
+                    <input type="text" id="overlayText" placeholder="e.g. Spatula Set, Kitchen Tools" value="">
+                </div>
+
+                <!-- Number of Images -->
+                <div class="form-group">
+                    <label>Number of Images</label>
+                    <input type="number" id="countInput" value="100" min="1" max="9999" placeholder="e.g. 100">
+                </div>
+
+                <!-- Text Position (multi-select) -->
+                <div class="form-group">
+                    <label>Text Positions (select multiple — random pick per image)</label>
+                </div>
+                <div class="position-grid">
+                    <div class="pos-btn active" data-pos="top-left" onclick="togglePos(this)">↖ Top-Left</div>
+                    <div class="pos-btn active" data-pos="top-center" onclick="togglePos(this)">↑ Top</div>
+                    <div class="pos-btn active" data-pos="top-right" onclick="togglePos(this)">↗ Top-Right</div>
+                    <div class="pos-btn active" data-pos="mid-left" onclick="togglePos(this)">← Left</div>
+                    <div class="pos-btn active" data-pos="mid-center" onclick="togglePos(this)">⊙ Center</div>
+                    <div class="pos-btn active" data-pos="mid-right" onclick="togglePos(this)">→ Right</div>
+                    <div class="pos-btn active" data-pos="bottom-left" onclick="togglePos(this)">↙ Bot-Left</div>
+                    <div class="pos-btn active" data-pos="bottom-center" onclick="togglePos(this)">↓ Bottom</div>
+                    <div class="pos-btn active" data-pos="bottom-right" onclick="togglePos(this)">↘ Bot-Right</div>
+                </div>
+
+                <!-- Font Size Range -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Min Font Size</label>
+                        <input type="number" id="minFontSize" value="14" min="8" max="200">
+                    </div>
+                    <div class="form-group">
+                        <label>Max Font Size</label>
+                        <input type="number" id="maxFontSize" value="36" min="8" max="200">
+                    </div>
+                </div>
+
+                <!-- Text Colors -->
+                <div class="form-group">
+                    <label>Text Colors (random picked per image)</label>
+                    <div class="color-row" id="textColorRow">
+                        <div class="color-swatch active" data-color="#000000" style="background:#000000;" onclick="toggleTextColor(this)"></div>
+                        <div class="color-swatch active" data-color="#333333" style="background:#333333;" onclick="toggleTextColor(this)"></div>
+                        <div class="color-swatch active" data-color="#ffffff" style="background:#ffffff;" onclick="toggleTextColor(this)"></div>
+                        <div class="color-swatch" data-color="#e74c3c" style="background:#e74c3c;" onclick="toggleTextColor(this)"></div>
+                        <div class="color-swatch" data-color="#2ecc71" style="background:#2ecc71;" onclick="toggleTextColor(this)"></div>
+                        <div class="color-swatch" data-color="#3498db" style="background:#3498db;" onclick="toggleTextColor(this)"></div>
+                        <div class="color-swatch" data-color="#f39c12" style="background:#f39c12;" onclick="toggleTextColor(this)"></div>
+                        <div class="color-swatch" data-color="#9b59b6" style="background:#9b59b6;" onclick="toggleTextColor(this)"></div>
+                    </div>
+                </div>
+
+                <!-- Randomize Extras -->
+                <div class="check-row">
+                    <input type="checkbox" id="randomizeOpacity" checked>
+                    <label for="randomizeOpacity">Randomize text opacity (0.3 – 1.0)</label>
+                </div>
+
+                <div class="check-row">
+                    <input type="checkbox" id="randomizePosition" checked>
+                    <label for="randomizePosition">Slight random position offset</label>
+                </div>
+                <div class="check-row">
+                    <input type="checkbox" id="addStroke">
+                    <label for="addStroke">Add text stroke / outline</label>
+                </div>
+
+                <!-- Format -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Format</label>
+                        <select id="formatSelect">
+                            <option value="jpeg" selected>JPEG</option>
+                            <option value="png">PNG</option>
+                            <option value="webp">WebP</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quality</label>
+                        <select id="qualitySelect">
+                            <option value="0.7">70%</option>
+                            <option value="0.8">80%</option>
+                            <option value="0.85" selected>85%</option>
+                            <option value="0.9">90%</option>
+                            <option value="0.95">95%</option>
+                            <option value="1">100%</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tip -->
+                <div class="tip-box">
+                    <strong>💡 How it works:</strong> Meesho assigns different shipping prices even for small color changes in images.
+                    This tool overlays your product name in <strong>different fonts, sizes & colors</strong> on each image — generating
+                    100+ unique variations. Upload all to Meesho and pick the one with the <strong>lowest shipping price</strong>.
+                </div>
+
+                <!-- Buttons -->
+                <button class="btn btn-generate" id="generateBtn" onclick="generateImages()" disabled>
+                    🚀 Generate Images
+                </button>
+                <button class="btn btn-download" id="downloadBtn" onclick="downloadZip()" style="display:none;">
+                    ⬇️ Download ZIP
+                </button>
+                <button class="btn btn-reset" onclick="resetAll()">🔄 Reset</button>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <h3>📷 Generated Images</h3>
+                    <span class="count-badge" id="countBadge">0 images</span>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-row" id="statsRow" style="display:none;">
+                    <div class="stat-card">
+                        <div class="stat-num" id="statTotal">0</div>
+                        <div class="stat-label">Images</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="statFonts">0</div>
+                        <div class="stat-label">Fonts Used</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="statColors">0</div>
+                        <div class="stat-label">Colors Used</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="statTime">0s</div>
+                        <div class="stat-label">Time Taken</div>
+                    </div>
+                </div>
+
+                <!-- Live Preview -->
+                <div class="live-preview" id="livePreview">
+                    <div class="live-preview-label">Live Preview (shows latest generated image)</div>
+                    <div class="live-canvas-wrap">
+                        <canvas id="liveCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                    <p class="progress-text" id="progressText">Processing...</p>
+                </div>
+
+                <!-- Gallery -->
+                <div class="gallery" id="gallery">
+                    <div class="empty-state" id="emptyState">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                        <p>Upload a product image, enter product name, and click Generate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="preview-modal" id="previewModal" onclick="closePreview(event)">
+        <button class="modal-close" onclick="closePreviewNow()">&times;</button>
+        <button class="modal-nav prev" onclick="navPreview(event,-1)">&#8249;</button>
+        <button class="modal-nav next" onclick="navPreview(event,1)">&#8250;</button>
+        <img id="modalImg" src="" alt="Preview">
+        <div class="modal-info" id="modalInfo"></div>
+    </div>
+
+    <script>
+        // ─── Font Library ──────────────────────────────────────────
+        const FONTS = [
+            'Arial', 'Arial Black', 'Verdana', 'Tahoma', 'Trebuchet MS',
+            'Georgia', 'Times New Roman', 'Palatino Linotype', 'Book Antiqua',
+            'Courier New', 'Lucida Console', 'Impact', 'Comic Sans MS',
+            'Lucida Sans Unicode', 'Garamond', 'Century Gothic', 'Candara',
+            'Calibri', 'Cambria', 'Consolas', 'Franklin Gothic Medium',
+            'Segoe UI', 'Optima', 'Gill Sans', 'Copperplate',
+            'Didot', 'Futura', 'Helvetica Neue', 'Helvetica',
+            'Monaco', 'Menlo', 'system-ui', 'Rockwell',
+            'Baskerville', 'Palatino', 'Cochin', 'American Typewriter'
+        ];
+
+        const FONT_WEIGHTS = ['normal', 'bold', '300', '500', '600', '700', '800', '900'];
+        const FONT_STYLES  = ['normal', 'italic'];
+
+        // ─── State ─────────────────────────────────────────────────
+        let originalFile = null;
+        let originalImg  = null;
+        let generatedImages = [];
+
+        // ─── DOM ───────────────────────────────────────────────────
+        const uploadArea    = document.getElementById('uploadArea');
+        const fileInput     = document.getElementById('fileInput');
+        const thumbWrap     = document.getElementById('originalThumb');
+        const thumbImg      = document.getElementById('thumbImg');
+        const thumbSize     = document.getElementById('thumbSize');
+        const thumbFileSize = document.getElementById('thumbFileSize');
+        const countInput    = document.getElementById('countInput');
+        const generateBtn   = document.getElementById('generateBtn');
+        const downloadBtn   = document.getElementById('downloadBtn');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill  = document.getElementById('progressFill');
+        const progressText  = document.getElementById('progressText');
+        const gallery       = document.getElementById('gallery');
+        const emptyState    = document.getElementById('emptyState');
+        const countBadge    = document.getElementById('countBadge');
+        const livePreview   = document.getElementById('livePreview');
+        const liveCanvas    = document.getElementById('liveCanvas');
+
+        // ─── Events ────────────────────────────────────────────────
+
+
+        uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', e => {
+            e.preventDefault(); uploadArea.classList.remove('dragover');
+            if (!requireLoginPopup()) return;
+            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        });
+        fileInput.addEventListener('change', e => {
+            if (!requireLoginPopup()) return;
+            if (e.target.files.length) handleFile(e.target.files[0]);
+        });
+
+        // ─── Text Position Toggle ─────────────────────────────────
+        function togglePos(el) {
+            el.classList.toggle('active');
+            // Ensure at least one is active
+            const actives = document.querySelectorAll('.pos-btn.active');
+            if (actives.length === 0) el.classList.add('active');
+        }
+
+        function getActivePositions() {
+            return Array.from(document.querySelectorAll('.pos-btn.active')).map(b => b.dataset.pos);
+        }
+
+        // ─── Text Color Toggle ────────────────────────────────────
+        function toggleTextColor(el) {
+            el.classList.toggle('active');
+            // Ensure at least one is active
+            const actives = document.querySelectorAll('#textColorRow .color-swatch.active');
+            if (actives.length === 0) el.classList.add('active');
+        }
+
+        function getActiveTextColors() {
+            return Array.from(document.querySelectorAll('#textColorRow .color-swatch.active'))
+                        .map(s => s.dataset.color);
+        }
+
+        // ─── Handle File ──────────────────────────────────────────
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) { alert('Please upload a valid image.'); return; }
+            originalFile = file;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = new Image();
+                img.onload = () => {
+                    originalImg = img;
+                    thumbImg.src = e.target.result;
+                    thumbSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+                    thumbFileSize.textContent = formatBytes(file.size);
+                    thumbWrap.style.display = 'block';
+                    checkReady();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function checkReady() {
+            generateBtn.disabled = !(originalImg);
+        }
+
+        // ─── Random Helpers ───────────────────────────────────────
+        function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+        function randItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function randFloat(min, max) { return Math.random() * (max - min) + min; }
+
+        // ─── Compute Text Position ────────────────────────────────────
+        function calcTextXY(ctx, text, canvasW, canvasH, fontSize, position, randomOffset) {
+            const metrics = ctx.measureText(text);
+            const textW = metrics.width;
+            const textH = fontSize;
+            const padding = Math.round(canvasW * 0.03); // 3% padding
+
+            let x, y;
+            const [vPos, hPos] = position.split('-');
+
+            // Horizontal
+            if (hPos === 'left')        x = padding;
+            else if (hPos === 'center') x = (canvasW - textW) / 2;
+            else if (hPos === 'right')  x = canvasW - textW - padding;
+            else x = padding;
+
+            // Vertical
+            if (vPos === 'top')         y = padding + textH;
+            else if (vPos === 'mid')    y = (canvasH + textH) / 2;
+            else if (vPos === 'bottom') y = canvasH - padding;
+            else y = padding + textH;
+
+            // Apply random offset if enabled
+            if (randomOffset) {
+                const offsetRange = Math.round(canvasW * 0.02);
+                x += randInt(-offsetRange, offsetRange);
+                y += randInt(-offsetRange, offsetRange);
+            }
+
+            return { x: Math.round(x), y: Math.round(y) };
+        }
+
+        // ─── Draw one image variant ──────────────────────────────
+
+        function drawVariant(text, fontFamily, fontWeight, fontStyle, fontSize, textColor, opacity, position, randomOffset, addStrokeFlag) {
+            const imgW = originalImg.naturalWidth;
+            const imgH = originalImg.naturalHeight;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = imgW;
+            canvas.height = imgH;
+            const ctx = canvas.getContext('2d');
+
+            // ─── Random frame shift (~30% of images) ──────────────
+            const doFrameShift = Math.random() < 0.3;
+            // ─── Random zoom-out / smaller product (~20% of images) ─
+            const doZoomOut = !doFrameShift && Math.random() < 0.2;
+
+            if (doZoomOut) {
+                const scale = randFloat(0.75, 0.90);
+                const drawW = Math.round(imgW * scale);
+                const drawH = Math.round(imgH * scale);
+                const ox = Math.round((imgW - drawW) / 2);
+                const oy = Math.round((imgH - drawH) / 2);
+                const bgColors = ['#ffffff','#f9f9f9','#f5f5f5','#fafafa','#f0f0f0'];
+                ctx.fillStyle = randItem(bgColors);
+                ctx.fillRect(0, 0, imgW, imgH);
+                ctx.drawImage(originalImg, ox, oy, drawW, drawH);
+            } else if (doFrameShift) {
+                const maxShift = Math.max(4, Math.round(Math.min(imgW, imgH) * 0.03));
+                const sx = randInt(-maxShift, maxShift);
+                const sy = randInt(-maxShift, maxShift);
+                ctx.drawImage(originalImg, 0, 0, imgW, imgH);
+                ctx.drawImage(originalImg, sx, sy, imgW, imgH);
+            } else {
+                ctx.drawImage(originalImg, 0, 0, imgW, imgH);
+            }
+
+            // ─── Pixel-level variations (make each image unique) ───
+            const imageData = ctx.getImageData(0, 0, imgW, imgH);
+            const data = imageData.data;
+
+            // Random variation parameters for this image
+            const brightness = randInt(-8, 8);                   // slight brightness shift
+            const rTint = randInt(-5, 5);                        // red channel tint
+            const gTint = randInt(-5, 5);                        // green channel tint
+            const bTint = randInt(-5, 5);                        // blue channel tint
+            const contrast = randFloat(0.96, 1.04);              // slight contrast
+            const saturation = randFloat(0.92, 1.08);            // slight saturation shift
+            const noiseAmount = randInt(0, 6);                   // random noise grain
+
+            for (let i = 0; i < data.length; i += 4) {
+                let r = data[i], g = data[i + 1], b = data[i + 2];
+
+                // Saturation adjustment (simple approach via average)
+                if (saturation !== 1) {
+                    const avg = (r + g + b) / 3;
+                    r = avg + (r - avg) * saturation;
+                    g = avg + (g - avg) * saturation;
+                    b = avg + (b - avg) * saturation;
+                }
+
+                // Contrast adjustment (around midpoint 128)
+                r = ((r - 128) * contrast) + 128;
+                g = ((g - 128) * contrast) + 128;
+                b = ((b - 128) * contrast) + 128;
+
+                // Brightness + color tint
+                r += brightness + rTint;
+                g += brightness + gTint;
+                b += brightness + bTint;
+
+                // Noise
+                if (noiseAmount > 0) {
+                    r += randInt(-noiseAmount, noiseAmount);
+                    g += randInt(-noiseAmount, noiseAmount);
+                    b += randInt(-noiseAmount, noiseAmount);
+                }
+
+                // Clamp 0-255
+                data[i]     = Math.max(0, Math.min(255, Math.round(r)));
+                data[i + 1] = Math.max(0, Math.min(255, Math.round(g)));
+                data[i + 2] = Math.max(0, Math.min(255, Math.round(b)));
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+
+
+            // ─── Text overlay (skip if no text entered) ───────────
+            if (text) {
+                ctx.save();
+                ctx.globalAlpha = opacity;
+                ctx.font = `${fontStyle} ${fontWeight} ${fontSize}px "${fontFamily}", sans-serif`;
+                ctx.textBaseline = 'alphabetic';
+
+                const { x, y } = calcTextXY(ctx, text, imgW, imgH, fontSize, position, randomOffset);
+
+                // Stroke
+                if (addStrokeFlag) {
+                    ctx.strokeStyle = getContrastColor(textColor);
+                    ctx.lineWidth = Math.max(1, Math.round(fontSize / 12));
+                    ctx.lineJoin = 'round';
+                    ctx.strokeText(text, x, y);
+                }
+
+                // Fill
+                ctx.fillStyle = textColor;
+                ctx.fillText(text, x, y);
+                ctx.restore();
+            }
+
+            return canvas;
+        }
+
+        function getContrastColor(hex) {
+            const r = parseInt(hex.slice(1, 3), 16);
+            const g = parseInt(hex.slice(3, 5), 16);
+            const b = parseInt(hex.slice(5, 7), 16);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return luminance > 0.5 ? '#000000' : '#ffffff';
+        }
+
+        // ─── Generate Images ─────────────────────────────────────
+        async function generateImages() {
+            if (!requireLoginPopup()) return;
+            if (!originalImg) return;
+
+            const text = document.getElementById('overlayText').value.trim();
+
+            const numImages = Math.max(1, parseInt(countInput.value) || 100);
+            const minFont = parseInt(document.getElementById('minFontSize').value) || 14;
+            const maxFont = parseInt(document.getElementById('maxFontSize').value) || 36;
+            const format = document.getElementById('formatSelect').value;
+            const quality = parseFloat(document.getElementById('qualitySelect').value);
+            const mime = format === 'jpeg' ? 'image/jpeg' : format === 'webp' ? 'image/webp' : 'image/png';
+            const ext = format === 'jpeg' ? 'jpg' : format;
+            const textColors = getActiveTextColors();
+            const randomizeOpacity = document.getElementById('randomizeOpacity').checked;
+            const randomizePos = document.getElementById('randomizePosition').checked;
+            const addStrokeFlag = document.getElementById('addStroke').checked;
+
+            generatedImages = [];
+            gallery.innerHTML = '';
+            emptyState.style.display = 'none';
+            progressContainer.style.display = 'block';
+            downloadBtn.style.display = 'none';
+            livePreview.style.display = 'block';
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = '<span class="spinner"></span> Generating...';
+
+            const startTime = performance.now();
+            const usedFonts = new Set();
+            const usedColors = new Set();
+
+            // Generate in batches to keep UI responsive
+            const BATCH_SIZE = 10;
+
+            for (let i = 0; i < numImages; i++) {
+                // Random parameters
+                const fontFamily = randItem(FONTS);
+                const fontWeight = randItem(FONT_WEIGHTS);
+                const fontStyle  = randItem(FONT_STYLES);
+                const fontSize   = randInt(minFont, maxFont);
+                const textColor  = randItem(textColors);
+                const opacity    = randomizeOpacity ? randFloat(0.3, 1.0) : 1.0;
+
+                usedFonts.add(fontFamily);
+                usedColors.add(textColor);
+
+                const position = randItem(getActivePositions());
+                const canvas = drawVariant(text, fontFamily, fontWeight, fontStyle, fontSize, textColor, opacity, position, randomizePos, addStrokeFlag);
+
+                // Update live preview
+                liveCanvas.width = canvas.width;
+                liveCanvas.height = canvas.height;
+                liveCanvas.getContext('2d').drawImage(canvas, 0, 0);
+
+                const blob = await new Promise(resolve => {
+                    const imgQuality = Math.min(1, Math.max(0.1, quality + randFloat(-0.10, 0.10)));
+                    canvas.toBlob(b => resolve(b), mime, imgQuality);
+                });
+                const fileName = `${i + 1}.${ext}`;
+
+                generatedImages.push({
+                    name: fileName,
+                    blob,
+                    font: fontFamily,
+                    fontWeight,
+                    fontStyle,
+                    fontSize,
+                    textColor,
+                    opacity: opacity.toFixed(2)
+                });
+
+                // Update progress
+                const pct = Math.round(((i + 1) / numImages) * 100);
+                progressFill.style.width = pct + '%';
+                progressText.textContent = `Generating ${i + 1} / ${numImages} — ${fontFamily} ${fontSize}px`;
+
+                // Yield to UI every batch
+                if ((i + 1) % BATCH_SIZE === 0 || i === numImages - 1) {
+                    await new Promise(r => setTimeout(r, 0));
+                }
+            }
+
+            const elapsed = ((performance.now() - startTime) / 1000).toFixed(1);
+
+            progressText.textContent = `Done! ${numImages} images generated in ${elapsed}s`;
+            generateBtn.disabled = false;
+            generateBtn.innerHTML = '🚀 Generate Images';
+            downloadBtn.style.display = 'block';
+            countBadge.textContent = `${generatedImages.length} images`;
+
+            // Stats
+            document.getElementById('statsRow').style.display = 'flex';
+            document.getElementById('statTotal').textContent = numImages;
+            document.getElementById('statFonts').textContent = usedFonts.size;
+            document.getElementById('statColors').textContent = usedColors.size;
+            document.getElementById('statTime').textContent = elapsed + 's';
+
+            renderGallery();
+        }
+
+        // ─── Render Gallery ──────────────────────────────────────
+        function renderGallery() {
+            gallery.innerHTML = '';
+
+            // Show max 100 in gallery to prevent DOM overload, all still in ZIP
+            const showCount = Math.min(generatedImages.length, 100);
+
+            generatedImages.slice(0, showCount).forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'gallery-item';
+
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(item.blob);
+                img.alt = item.font;
+                img.loading = 'lazy';
+
+                const label = document.createElement('div');
+                label.className = 'item-label';
+                label.textContent = item.name;
+
+                const sizeDiv = document.createElement('div');
+                sizeDiv.className = 'item-size';
+                sizeDiv.textContent = `${item.font} · ${item.fontSize}px · ${formatBytes(item.blob.size)}`;
+
+                const fontTag = document.createElement('span');
+                fontTag.className = 'item-tag tag-font';
+                fontTag.textContent = item.fontWeight === 'bold' || parseInt(item.fontWeight) >= 600 ? 'Bold' : 'Regular';
+
+                const colorTag = document.createElement('span');
+                colorTag.className = 'item-tag tag-color';
+                colorTag.style.background = item.textColor + '22';
+                colorTag.style.color = item.textColor;
+                colorTag.style.border = `1px solid ${item.textColor}44`;
+                colorTag.textContent = item.textColor;
+
+                div.appendChild(img);
+                div.appendChild(label);
+                div.appendChild(sizeDiv);
+                div.appendChild(fontTag);
+                div.appendChild(document.createTextNode(' '));
+                div.appendChild(colorTag);
+                div.addEventListener('click', () => openPreview(item));
+                gallery.appendChild(div);
+            });
+
+            if (generatedImages.length > showCount) {
+                const notice = document.createElement('div');
+                notice.style.cssText = 'grid-column: 1/-1; text-align:center; color:#888; padding:16px; font-size:0.85rem;';
+                notice.textContent = `Showing ${showCount} of ${generatedImages.length} images. All ${generatedImages.length} will be included in the ZIP download.`;
+                gallery.appendChild(notice);
+            }
+        }
+
+        // ─── Download ZIP ────────────────────────────────────────
+        async function downloadZip() {
+            if (!requireLoginPopup()) return;
+            if (!generatedImages.length) return;
+            downloadBtn.innerHTML = '<span class="spinner"></span> Creating ZIP...';
+            downloadBtn.disabled = true;
+
+            const zip = new JSZip();
+            const folderName = document.getElementById('overlayText').value.trim().replace(/[^a-zA-Z0-9 _-]/g, '').substring(0, 50) || 'meesho_images';
+            const folder = zip.folder(folderName);
+            generatedImages.forEach(item => folder.file(item.name, item.blob));
+
+            const content = await zip.generateAsync({ type: 'blob' });
+            const productName = document.getElementById('overlayText').value.trim().replace(/[^a-zA-Z0-9 _-]/g, '').substring(0, 50) || 'product';
+            saveAs(content, `${productName}.zip`);
+
+            downloadBtn.innerHTML = '⬇️ Download ZIP';
+            downloadBtn.disabled = false;
+        }
+
+        // ─── Reset ───────────────────────────────────────────────
+        function resetAll() {
+            originalFile = null;
+            originalImg = null;
+            generatedImages = [];
+            fileInput.value = '';
+            thumbWrap.style.display = 'none';
+            livePreview.style.display = 'none';
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = '🚀 Generate Images';
+            downloadBtn.style.display = 'none';
+            progressContainer.style.display = 'none';
+            progressFill.style.width = '0%';
+            document.getElementById('statsRow').style.display = 'none';
+            gallery.innerHTML = '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg><p>Upload a product image, enter product name, and click Generate</p></div>';
+            countBadge.textContent = '0 images';
+            countInput.value = 100;
+        }
+
+        // ─── Utility ────────────────────────────────────────────
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024, sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        // ─── Preview Modal ──────────────────────────────────────
+        let currentPreviewIndex = -1;
+
+        function openPreview(item) {
+            currentPreviewIndex = generatedImages.indexOf(item);
+            showPreviewItem(item);
+            document.getElementById('previewModal').classList.add('visible');
+            document.addEventListener('keydown', previewKeyHandler);
+        }
+
+        function showPreviewItem(item) {
+            const modalImg = document.getElementById('modalImg');
+            const modalInfo = document.getElementById('modalInfo');
+            modalImg.src = URL.createObjectURL(item.blob);
+            modalInfo.innerHTML = `<strong>${item.name}</strong> &nbsp;·&nbsp; ${item.font} &nbsp;·&nbsp; ${item.fontSize}px &nbsp;·&nbsp; <span style="color:${item.textColor}">${item.textColor}</span> &nbsp;·&nbsp; ${formatBytes(item.blob.size)}`;
+        }
+
+        function closePreview(e) {
+            if (e.target === document.getElementById('previewModal')) closePreviewNow();
+        }
+
+        function closePreviewNow() {
+            document.getElementById('previewModal').classList.remove('visible');
+            document.removeEventListener('keydown', previewKeyHandler);
+        }
+
+        function navPreview(e, dir) {
+            e.stopPropagation();
+            const len = generatedImages.length;
+            if (len === 0) return;
+            currentPreviewIndex = (currentPreviewIndex + dir + len) % len;
+            showPreviewItem(generatedImages[currentPreviewIndex]);
+        }
+
+        function previewKeyHandler(e) {
+            if (e.key === 'Escape') closePreviewNow();
+            else if (e.key === 'ArrowLeft') navPreview(e, -1);
+            else if (e.key === 'ArrowRight') navPreview(e, 1);
+        }
+    </script>
+    <!-- Firebase Auth -->
+    <script src="firebase-config.js"></script>
+    <script>
+        checkAuthForViewing().then(user => {
+            const authBtn = document.getElementById('authBtn');
+            if (user) {
+                document.getElementById('userEmail').textContent = user.email;
+                authBtn.textContent = 'Logout';
+                authBtn.onclick = logout;
+            } else {
+                document.getElementById('userEmail').textContent = 'Guest (View Only)';
+                authBtn.textContent = 'Login';
+                authBtn.style.background = 'linear-gradient(90deg,#f7971e,#ffd200)';
+                authBtn.style.color = '#000';
+                authBtn.style.fontWeight = '600';
+                authBtn.style.borderColor = 'transparent';
+                authBtn.onclick = () => window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Resizer - Shipping Cost Reducer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 3px dashed #555;
+            border-radius: 16px;
+            padding: 50px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.03);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: #ffd200;
+            background: rgba(255, 210, 0, 0.05);
+        }
+
+        .upload-area svg {
+            width: 64px;
+            height: 64px;
+            fill: #888;
+            margin-bottom: 16px;
+        }
+
+        .upload-area p {
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+
+        .upload-area p span {
+            color: #ffd200;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Original Image Preview */
+        .original-preview {
+            display: none;
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .original-preview img {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 10px;
+            border: 2px solid #444;
+        }
+
+        .original-info {
+            margin-top: 12px;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        .original-info strong {
+            color: #ffd200;
+        }
+
+        /* Controls */
+        .controls {
+            display: none;
+            text-align: center;
+            margin-bottom: 30px;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .controls select,
+        .controls input {
+            padding: 10px 16px;
+            border: 1px solid #555;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .controls select:focus,
+        .controls input:focus {
+            border-color: #ffd200;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 210, 0, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-download {
+            background: linear-gradient(90deg, #11998e, #38ef7d);
+            color: #000;
+            font-size: 1.1rem;
+            padding: 14px 36px;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 239, 125, 0.3);
+        }
+
+        .btn-reset {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid #555;
+        }
+
+        .btn-reset:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Progress */
+        .progress-container {
+            display: none;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 8px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Gallery */
+        .gallery-header {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .gallery-header h2 {
+            font-size: 1.4rem;
+            color: #ffd200;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: #ffd200;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item img {
+            max-width: 100%;
+            max-height: 160px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background: repeating-conic-gradient(#333 0% 25%, #444 0% 50%) 50% / 16px 16px;
+        }
+
+        .gallery-item .size-label {
+            font-weight: 700;
+            color: #ffd200;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .gallery-item .size-detail {
+            color: #999;
+            font-size: 0.82rem;
+        }
+
+        /* Loader */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(0, 0, 0, 0.2);
+            border-top: 3px solid #000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            .upload-area { padding: 30px 15px; }
+            .gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+        }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div class="container" id="appContent">
+        <!-- Logout -->
+        <div style="text-align:right;margin-bottom:8px;">
+            <span id="userEmail" style="color:#666;font-size:0.8rem;margin-right:8px;"></span>
+            <button id="authBtn" style="padding:6px 14px;border-radius:6px;border:1px solid #555;background:rgba(255,255,255,0.08);color:#aaa;cursor:pointer;font-size:0.8rem;">Logout</button>
+        </div>
+        <!-- Navigation -->
+        <div style="display:flex;justify-content:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
+            <a href="index.html" style="padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;background:linear-gradient(90deg,#f7971e,#ffd200);color:#000;border:1px solid transparent;">📐 Pixel Resizer</a>
+            <a href="shipping.html" style="padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;background:rgba(255,255,255,0.08);color:#aaa;border:1px solid #555;">🚚 Meesho Shipping Reducer</a>
+            <a href="pdf-merger.html" style="padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;background:rgba(255,255,255,0.08);color:#aaa;border:1px solid #555;">📄 PDF Merger</a>
+            <a href="pdf-cropper.html" style="padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;background:rgba(255,255,255,0.08);color:#aaa;border:1px solid #555;">✂️ PDF Cropper</a>
+        </div>
+
+        <h1>Image Resizer & ZIP Downloader</h1>
+        <p class="subtitle">Upload an image to generate 20+ resized versions and download them all in a ZIP</p>
+
+        <!-- Upload Area -->
+        <div class="upload-area" id="uploadArea">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+            </svg>
+            <p>Drag & drop your image here or <span>browse files</span></p>
+            <p style="margin-top: 8px; font-size: 0.85rem; color: #666;">Supports JPG, PNG, WEBP, GIF</p>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <!-- Original Preview -->
+        <div class="original-preview" id="originalPreview">
+            <img id="originalImage" alt="Original Image">
+            <div class="original-info">
+                <p>Original: <strong id="originalSize"></strong></p>
+                <p id="originalFileSize"></p>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls" id="controls">
+            <select id="formatSelect">
+                <option value="png">PNG</option>
+                <option value="jpeg" selected>JPEG</option>
+                <option value="webp">WebP</option>
+            </select>
+            <label style="color: #ccc; display: flex; align-items: center; gap: 6px;">
+                Quality: <input type="range" id="qualitySlider" min="10" max="100" value="85" style="width: 120px;">
+                <span id="qualityValue">85%</span>
+            </label>
+            <label style="color: #ccc; display: flex; align-items: center; gap: 6px;">
+                Images: <input type="number" id="imageCount" min="1" max="24" value="24" style="width:70px;padding:8px 10px;border:1px solid #555;border-radius:8px;background:rgba(255,255,255,0.08);color:#fff;font-size:0.95rem;outline:none;text-align:center;">
+                <span style="color:#888;font-size:0.8rem;">(1-24)</span>
+            </label>
+            <button class="btn btn-primary" id="generateBtn" onclick="generateImages()">
+                Generate Resized Images
+            </button>
+            <button class="btn btn-reset" onclick="resetAll()">Reset</button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Processing...</p>
+        </div>
+
+        <!-- Gallery Header + Download -->
+        <div class="gallery-header" id="galleryHeader">
+            <h2 id="galleryTitle">Generated Images</h2>
+            <button class="btn btn-download" id="downloadBtn" onclick="downloadZip()">
+                ⬇ Download All as ZIP
+            </button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery" id="gallery"></div>
+    </div>
+
+    <script>
+        // ─── State ───────────────────────────────────────────────────────
+        let originalFile = null;
+        let originalImg = null;
+        let resizedImages = []; // { name, blob, width, height }
+
+        // ─── Predefined resize targets (at least 20) ────────────────────
+        const SIZES = [
+            { w: 50,   h: 50,   label: '50 × 50' },
+            { w: 75,   h: 75,   label: '75 × 75' },
+            { w: 100,  h: 100,  label: '100 × 100' },
+            { w: 150,  h: 150,  label: '150 × 150' },
+            { w: 200,  h: 200,  label: '200 × 200' },
+            { w: 250,  h: 250,  label: '250 × 250' },
+            { w: 300,  h: 300,  label: '300 × 300' },
+            { w: 400,  h: 400,  label: '400 × 400' },
+            { w: 500,  h: 500,  label: '500 × 500' },
+            { w: 600,  h: 600,  label: '600 × 600' },
+            { w: 800,  h: 600,  label: '800 × 600' },
+            { w: 800,  h: 800,  label: '800 × 800' },
+            { w: 1024, h: 768,  label: '1024 × 768' },
+            { w: 1080, h: 1080, label: '1080 × 1080' },
+            { w: 1200, h: 628,  label: '1200 × 628' },
+            { w: 1200, h: 900,  label: '1200 × 900' },
+            { w: 1280, h: 720,  label: '1280 × 720 (HD)' },
+            { w: 1500, h: 1500, label: '1500 × 1500' },
+            { w: 1920, h: 1080, label: '1920 × 1080 (Full HD)' },
+            { w: 2000, h: 2000, label: '2000 × 2000' },
+            { w: 2560, h: 1440, label: '2560 × 1440 (2K)' },
+            { w: 3000, h: 3000, label: '3000 × 3000' },
+            { w: 3840, h: 2160, label: '3840 × 2160 (4K)' },
+            { w: 4000, h: 4000, label: '4000 × 4000' },
+        ];
+
+        // ─── DOM refs ────────────────────────────────────────────────────
+        const uploadArea        = document.getElementById('uploadArea');
+        const fileInput         = document.getElementById('fileInput');
+        const originalPreview   = document.getElementById('originalPreview');
+        const originalImageEl   = document.getElementById('originalImage');
+        const originalSizeEl    = document.getElementById('originalSize');
+        const originalFileSizeEl= document.getElementById('originalFileSize');
+        const controls          = document.getElementById('controls');
+        const formatSelect      = document.getElementById('formatSelect');
+        const qualitySlider     = document.getElementById('qualitySlider');
+        const qualityValue      = document.getElementById('qualityValue');
+        const generateBtn       = document.getElementById('generateBtn');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill      = document.getElementById('progressFill');
+        const progressText      = document.getElementById('progressText');
+        const galleryHeader     = document.getElementById('galleryHeader');
+        const galleryTitle      = document.getElementById('galleryTitle');
+        const gallery           = document.getElementById('gallery');
+
+        // ─── Quality slider label ────────────────────────────────────────
+        qualitySlider.addEventListener('input', () => {
+            qualityValue.textContent = qualitySlider.value + '%';
+        });
+
+        // ─── Drag & Drop ────────────────────────────────────────────────
+        uploadArea.addEventListener('dragover', e => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        uploadArea.addEventListener('drop', e => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (!requireLoginPopup()) return;
+            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        });
+        fileInput.addEventListener('change', e => {
+            if (!requireLoginPopup()) return;
+            if (e.target.files.length) handleFile(e.target.files[0]);
+        });
+
+        // ─── Handle uploaded file ────────────────────────────────────────
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload a valid image file.');
+                return;
+            }
+            originalFile = file;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = new Image();
+                img.onload = () => {
+                    originalImg = img;
+                    originalImageEl.src = e.target.result;
+                    originalSizeEl.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+                    originalFileSizeEl.textContent = `File size: ${formatBytes(file.size)}`;
+                    originalPreview.style.display = 'block';
+                    controls.style.display = 'flex';
+                    galleryHeader.style.display = 'none';
+                    gallery.innerHTML = '';
+                    resizedImages = [];
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ─── Generate resized images ─────────────────────────────────────
+        async function generateImages() {
+            if (!requireLoginPopup()) return;
+            if (!originalImg) return;
+
+            const format  = formatSelect.value;
+            const quality = parseInt(qualitySlider.value) / 100;
+            const mime    = format === 'jpeg' ? 'image/jpeg'
+                          : format === 'webp' ? 'image/webp'
+                          : 'image/png';
+            const ext     = format === 'jpeg' ? 'jpg' : format;
+
+            const count = Math.min(Math.max(parseInt(document.getElementById('imageCount').value) || 24, 1), SIZES.length);
+            const selectedSizes = SIZES.slice(0, count);
+
+            resizedImages = [];
+            gallery.innerHTML = '';
+            galleryHeader.style.display = 'none';
+            progressContainer.style.display = 'block';
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = '<span class="spinner"></span> Processing...';
+
+            for (let i = 0; i < selectedSizes.length; i++) {
+                const s = selectedSizes[i];
+                const pct = Math.round(((i + 1) / selectedSizes.length) * 100);
+                progressFill.style.width = pct + '%';
+                progressText.textContent = `Resizing ${i + 1} / ${selectedSizes.length} — ${s.label}`;
+
+                const blob = await resizeToBlob(originalImg, s.w, s.h, mime, quality);
+                const fileName = `${i + 1}.${ext}`;
+                resizedImages.push({ name: fileName, blob, width: s.w, height: s.h, label: s.label });
+
+                // yield to UI thread
+                await new Promise(r => setTimeout(r, 0));
+            }
+
+            progressText.textContent = `Done! ${selectedSizes.length} images generated.`;
+            generateBtn.disabled = false;
+            generateBtn.innerHTML = 'Regenerate Images';
+
+            renderGallery();
+        }
+
+        // ─── Canvas resize to Blob ───────────────────────────────────────
+        function resizeToBlob(img, w, h, mime, quality) {
+            return new Promise(resolve => {
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+
+                // High-quality resize
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(img, 0, 0, w, h);
+
+                canvas.toBlob(blob => resolve(blob), mime, quality);
+            });
+        }
+
+        // ─── Render gallery ──────────────────────────────────────────────
+        function renderGallery() {
+            gallery.innerHTML = '';
+            galleryHeader.style.display = 'flex';
+            galleryTitle.textContent = `Generated Images (${resizedImages.length})`;
+
+            resizedImages.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'gallery-item';
+
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(item.blob);
+                img.alt = item.label;
+
+                const labelDiv = document.createElement('div');
+                labelDiv.className = 'size-label';
+                labelDiv.textContent = item.label;
+
+                const detailDiv = document.createElement('div');
+                detailDiv.className = 'size-detail';
+                detailDiv.textContent = `${item.name} · ${formatBytes(item.blob.size)}`;
+
+                div.appendChild(img);
+                div.appendChild(labelDiv);
+                div.appendChild(detailDiv);
+                gallery.appendChild(div);
+            });
+        }
+
+        // ─── Download as ZIP ─────────────────────────────────────────────
+        async function downloadZip() {
+            if (!requireLoginPopup()) return;
+            if (!resizedImages.length) return;
+
+            const downloadBtn = document.getElementById('downloadBtn');
+            downloadBtn.innerHTML = '<span class="spinner"></span> Creating ZIP...';
+            downloadBtn.disabled = true;
+
+            const zip = new JSZip();
+            const folder = zip.folder('resized_images');
+
+            resizedImages.forEach(item => {
+                folder.file(item.name, item.blob);
+            });
+
+            const content = await zip.generateAsync({ type: 'blob' }, metadata => {
+                // optional progress
+            });
+
+            const baseName = originalFile ? originalFile.name.replace(/\.[^.]+$/, '') : 'images';
+            saveAs(content, `${baseName}_resized_images.zip`);
+
+            downloadBtn.innerHTML = '⬇ Download All as ZIP';
+            downloadBtn.disabled = false;
+        }
+
+        // ─── Reset ───────────────────────────────────────────────────────
+        function resetAll() {
+            originalFile = null;
+            originalImg = null;
+            resizedImages = [];
+            fileInput.value = '';
+            originalPreview.style.display = 'none';
+            controls.style.display = 'none';
+            progressContainer.style.display = 'none';
+            progressFill.style.width = '0%';
+            galleryHeader.style.display = 'none';
+            gallery.innerHTML = '';
+            generateBtn.disabled = false;
+            generateBtn.innerHTML = 'Generate Resized Images';
+            document.getElementById('imageCount').value = 24;
+        }
+
+        // ─── Utility ────────────────────────────────────────────────────
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+    </script>
+    <!-- Firebase Auth -->
+    <script src="firebase-config.js"></script>
+    <script>
+        checkAuthForViewing().then(user => {
+            const authBtn = document.getElementById('authBtn');
+            if (user) {
+                document.getElementById('userEmail').textContent = user.email;
+                authBtn.textContent = 'Logout';
+                authBtn.onclick = logout;
+            } else {
+                document.getElementById('userEmail').textContent = 'Guest (View Only)';
+                authBtn.textContent = 'Login';
+                authBtn.style.background = 'linear-gradient(90deg,#f7971e,#ffd200)';
+                authBtn.style.color = '#000';
+                authBtn.style.fontWeight = '600';
+                authBtn.style.borderColor = 'transparent';
+                authBtn.onclick = () => window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": true,
+    "users": {
+      "$uid": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "stores": {
+      ".read": true,
+      ".write": true
+    },
+    "stock": {
+      "$stockId": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "transactions": {
+      "$txId": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "payments": {
+      "$paymentId": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}
